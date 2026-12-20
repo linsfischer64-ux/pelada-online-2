@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pelada Online | Lista automática</title>
+<script>
+/* Carrega a biblioteca UMD do Supabase com alternativas e timeout. */
+window.supabaseReady = new Promise((resolve, reject) => {
+  if (window.supabase?.createClient) return resolve();
+  const sources = [
+    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js",
+    "https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"
+  ];
+  let index = 0;
+  let finished = false;
+  const timeout = setTimeout(() => {
+    if (!finished) {
+      finished = true;
+      reject(new Error("Tempo esgotado ao carregar a biblioteca do Supabase. Abra o arquivo no Google Chrome com internet ativa."));
+    }
+  }, 15000);
+  const tryNext = () => {
+    if (window.supabase?.createClient) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timeout);
+      resolve();
+      return;
+    }
+    if (index >= sources.length) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timeout);
+      reject(new Error("Não foi possível carregar a biblioteca do Supabase. Verifique a internet ou abra o HTML no Google Chrome."));
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = sources[index++];
+    script.async = true;
+    script.onload = () => window.supabase?.createClient ? tryNext() : tryNext();
+    script.onerror = tryNext;
+    document.head.appendChild(script);
+  };
+  tryNext();
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<style>
+:root{--bg:#08111f;--panel:#111f32;--line:#263850;--muted:#9db0c8;--white:#f4f7fb;--green:#39d98a;--red:#ff7070;--gold:#ffc857}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(90deg,rgba(3,9,18,.52),rgba(3,9,18,.68)),url("pelada_jesus_bracos_animado.gif") center center/cover fixed no-repeat;color:var(--white);font:15px system-ui,Arial,sans-serif;min-height:100vh}
+main{max-width:900px;margin:auto;padding:24px 16px 50px}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:14px;background:var(--green);color:#062015;display:grid;place-items:center;font-size:25px;font-weight:900}
+h1{font-size:24px;margin:0}.sub{color:var(--muted);font-size:13px}.clock{text-align:right;color:var(--green);font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.card,.panel{background:rgba(7,16,29,.88);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:17px}.metric{font-size:26px;font-weight:800}.muted{color:var(--muted);font-size:13px}
+.panel{margin:14px 0}.panel h2{font-size:17px;margin:0 0 14px}.form{display:grid;grid-template-columns:1fr 180px auto;gap:10px}.adm-check-form{display:grid;grid-template-columns:1fr 180px auto;gap:10px}.adm-name-wrap{position:relative;min-width:0}.adm-name-wrap input{width:100%;padding-right:42px}.adm-code-wrap{position:relative;grid-column:1/-1;min-width:0}.adm-code-wrap input{width:100%;padding-right:48px}.adm-code-status{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:25px;line-height:1;font-weight:900;display:none;pointer-events:none}.adm-code-status.valid{display:block;color:#35d07f;text-shadow:0 0 10px rgba(53,208,127,.45)}.adm-code-status.invalid{display:block;color:#ff4d5e;text-shadow:0 0 10px rgba(255,77,94,.4)}.adm-code-status.checking{display:block;color:#ffd34a;font-size:17px}.adm-name-valid{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#35d07f;font-size:22px;font-weight:900;display:none;pointer-events:none}.adm-name-valid.show{display:block}.adm-name-invalid{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#ff4d5e;font-size:22px;font-weight:900;display:none;pointer-events:none}.adm-name-invalid.show{display:block}.adm-result{min-height:22px;margin-top:10px;font-weight:700}.adm-result.success{color:var(--gold)}.adm-result.error{color:#ffaaaa}
+input,select,button{font:inherit;border-radius:10px;padding:12px;border:1px solid var(--line)}input,select{background:#0a1727;color:white;min-width:0}button{cursor:pointer;font-weight:700;background:var(--green);border-color:var(--green);color:#062015}button:disabled{opacity:.45;cursor:not-allowed}
+.notice{padding:12px 14px;border-radius:12px;margin:12px 0;font-weight:650}.warn{background:#392b12;color:#ffda83;border:1px solid #72551d}.good{background:#103526;color:#8af0ba;border:1px solid #246344}.closed{background:#3b2027;color:#ffaaaa;border:1px solid #713843}
+.countdown-panel{margin:0 0 18px;padding:18px;text-align:center;border:1px solid rgba(255,200,87,.4);background:linear-gradient(145deg,rgba(8,24,43,.95),rgba(5,14,27,.94))}.countdown-headline{font-size:clamp(20px,4vw,28px);font-weight:1000;letter-spacing:.5px;color:#8af0ba;text-shadow:0 0 16px rgba(57,217,138,.18)}.countdown-label{margin-top:10px;color:#d8e4f2;font-size:12px;font-weight:900;letter-spacing:1px}.countdown-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}.countdown-grid>div{padding:11px 4px;border-radius:12px;background:rgba(3,12,24,.82);border:1px solid rgba(132,165,204,.28)}.countdown-grid strong{display:block;font-size:clamp(23px,5vw,34px);font-variant-numeric:tabular-nums;color:#ffd34a}.countdown-grid span{display:block;margin-top:3px;font-size:10px;letter-spacing:.8px;color:#aebfd2;font-weight:900}.countdown-foot{margin-top:11px;color:#b9c8da;font-size:12px}.full-lock{display:inline-block;margin-left:7px;color:#ffcf70;font-size:16px;vertical-align:middle;text-shadow:0 0 9px rgba(255,207,112,.4)}
+
+.list{display:flex;flex-direction:column;gap:8px}.person{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#0b192a}.left{display:flex;align-items:center;gap:12px;min-width:0}.num{width:30px;height:30px;border-radius:9px;background:#1b3049;display:grid;place-items:center;color:#c4d5e8;font-weight:800}.name{font-weight:700;overflow-wrap:anywhere}.name.adm-name{background:linear-gradient(110deg,#7b8794 0%,#f8fbff 16%,#aeb8c5 30%,#ffffff 43%,#7d8794 58%,#f4f7fb 72%,#9da8b5 88%,#ffffff 100%);background-size:220% 100%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:0 0 9px rgba(225,235,248,.22);animation:admChromeShine 3.2s linear infinite}.adm-tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.5px;padding:4px 8px;border-radius:99px;background:rgba(255,200,87,.14);border:1px solid rgba(255,200,87,.65);color:var(--gold);margin-left:7px}.tag{font-size:11px;padding:4px 8px;border-radius:99px;background:#164b3a;color:#9bf2c6;margin-left:7px}.remove{background:#39212a;border-color:#6b3543;color:#ffb1b1;padding:8px 10px;font-size:12px}logitem{padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px}.logitem:last-child{border-bottom:0}.empty{text-align:center;padding:28px;color:var(--muted)}.actions{display:flex;gap:10px;flex-wrap:wrap}.secondary{background:#1a2c43;color:#e8f1fc;border-color:#36506e}.foot{color:var(--muted);font-size:12px;text-align:center;margin-top:22px}
+@media(max-width:650px){body{background-attachment:scroll}.cards{grid-template-columns:repeat(3,1fr)}.card{padding:12px}.metric{font-size:22px}.form,.adm-check-form{grid-template-columns:1fr}.clock{text-align:left}}
+
+/* Visual moderno: brilho suave, profundidade e microinterações */
+:root{--gold-glow:rgba(255,200,87,.22);--green-glow:rgba(57,217,138,.18)}
+main{animation:pageEnter .65s ease both}
+.logo{background:linear-gradient(145deg,#73f0b2,#22b875);box-shadow:0 0 0 5px rgba(57,217,138,.09),0 8px 24px rgba(57,217,138,.2);transition:transform .25s,box-shadow .25s}
+.logo:hover{transform:rotate(-7deg) scale(1.06);box-shadow:0 0 0 7px rgba(57,217,138,.12),0 10px 28px rgba(57,217,138,.28)}
+h1{letter-spacing:.7px;text-shadow:0 3px 18px rgba(0,0,0,.35)}
+.clock{padding:10px 14px;border:1px solid rgba(57,217,138,.2);border-radius:14px;background:rgba(7,22,34,.58);box-shadow:inset 0 1px rgba(255,255,255,.04)}
+.cards{gap:14px}
+.card,.panel{background:linear-gradient(145deg,rgba(17,31,50,.94),rgba(7,16,29,.92));border-color:rgba(132,165,204,.2);box-shadow:0 12px 32px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.035);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.card:hover,.panel:hover{border-color:rgba(57,217,138,.35);box-shadow:0 16px 38px rgba(0,0,0,.28),0 0 24px rgba(57,217,138,.055),inset 0 1px rgba(255,255,255,.05)}
+.card:hover{transform:translateY(-3px)}
+.metric{background:linear-gradient(90deg,#f5f8ff,#a8f2ce);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 4px 20px rgba(57,217,138,.08)}
+.panel h2{display:flex;align-items:center;gap:8px;letter-spacing:.2px}
+input,select{border-color:rgba(132,165,204,.26);box-shadow:inset 0 1px 4px rgba(0,0,0,.22);transition:border-color .2s,box-shadow .2s,background .2s}
+input:focus,select:focus{outline:none;border-color:var(--green);background:#0c1c2e;box-shadow:0 0 0 3px var(--green-glow),0 0 18px rgba(57,217,138,.08)}
+button{background:linear-gradient(135deg,#5be5a0,#25bd78);box-shadow:0 6px 18px rgba(37,189,120,.16);transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.07);box-shadow:0 9px 24px rgba(37,189,120,.24)}
+button:active:not(:disabled){transform:translateY(0) scale(.985)}
+button.secondary{background:linear-gradient(135deg,#243c59,#172a42);box-shadow:0 5px 16px rgba(0,0,0,.18)}
+button.secondary:hover:not(:disabled){box-shadow:0 8px 22px rgba(0,0,0,.28);border-color:#6384a9}
+.notice{box-shadow:0 7px 20px rgba(0,0,0,.12)}
+.notice.warn{background:linear-gradient(120deg,rgba(57,43,18,.94),rgba(40,31,18,.92));border-color:rgba(255,200,87,.35)}
+.person{background:linear-gradient(110deg,rgba(13,29,48,.98),rgba(8,22,37,.96));border-color:rgba(132,165,204,.18);box-shadow:0 5px 14px rgba(0,0,0,.12);transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.person:hover{transform:translateX(3px);border-color:rgba(57,217,138,.34);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.person:has(.adm-tag){border-color:rgba(255,200,87,.32);box-shadow:inset 3px 0 0 rgba(255,200,87,.72),0 5px 16px rgba(0,0,0,.14)}
+.adm-tag{box-shadow:0 0 14px var(--gold-glow);background:linear-gradient(135deg,rgba(255,200,87,.2),rgba(255,200,87,.08))}
+.num{box-shadow:inset 0 1px rgba(255,255,255,.06)}
+.adm-name-valid.show{filter:drop-shadow(0 0 7px rgba(53,208,127,.55));animation:popIn .2s ease}
+.adm-name-invalid.show{filter:drop-shadow(0 0 7px rgba(255,77,94,.42));animation:popIn .2s ease}
+.foot{opacity:.82}
+
+/* Identificação dos jogadores comuns: três primeiras letras em cor exclusiva na fila. */
+.player-initials{display:inline-block;margin-left:8px;font-size:12px;font-weight:1000;letter-spacing:1.1px;line-height:1.35;vertical-align:middle;text-transform:uppercase;text-shadow:0 0 8px currentColor,0 1px 3px rgba(0,0,0,.85);filter:saturate(1.2)}
+@media(prefers-reduced-motion:reduce){.adm-crown{animation:none}}
+
+/* Identidade visual dos ADMs na fila: nome cromado com brilho e símbolo dourado. */
+.adm-crown{display:inline-flex;align-items:center;justify-content:center;margin-left:7px;color:#ffd23f;font-size:19px;font-weight:1000;line-height:1;vertical-align:middle;-webkit-text-fill-color:#ffd23f;text-shadow:0 0 4px #fff1a6,0 0 10px rgba(255,194,35,.95),0 0 18px rgba(255,177,0,.62);animation:admCrownGlow 1.8s ease-in-out infinite alternate}
+@keyframes admChromeShine{0%{background-position:100% 50%;filter:brightness(.92)}50%{filter:brightness(1.18)}100%{background-position:-120% 50%;filter:brightness(1)}}
+@keyframes admCrownGlow{from{transform:scale(1);filter:brightness(.95)}to{transform:scale(1.13);filter:brightness(1.3)}}
+@keyframes pageEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{from{opacity:0;transform:translateY(-50%) scale(.7)}to{opacity:1;transform:translateY(-50%) scale(1)}}
+@media(max-width:650px){.card:hover,.panel:hover{transform:none}.person:hover{transform:none}.clock{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.name.adm-name,.adm-crown{animation:none!important}}
+
+/* Layout inspirado no painel de referência: jogador azul, ADM dourado */
+body{background-image:linear-gradient(180deg,rgba(2,8,20,.32),rgba(2,8,18,.68)),url("pelada_jesus_bracos_animado.gif");background-position:center top;background-size:cover;background-attachment:fixed}
+.site-shell{max-width:1180px;padding-top:28px}
+.hero-head{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:22px;margin-bottom:20px;min-height:160px}
+.brand-lockup{display:flex;align-items:center;gap:16px}.brand-mark{width:88px;height:88px;display:grid;place-items:center;border-radius:50%;font-size:48px;background:radial-gradient(circle,#fff 0 30%,#18283e 32% 58%,#dba92f 60% 64%,#111a2a 66%);border:3px solid #e7b83e;box-shadow:0 0 28px rgba(255,193,50,.35)}
+.brand-kicker{font-size:11px;letter-spacing:2px;color:#f4c84f;font-weight:900}.hero-head h1{font-size:clamp(30px,4vw,48px);font-weight:1000;line-height:.98;color:#fff;text-shadow:0 3px 0 #172235,0 7px 18px #000;margin:5px 0}.hero-head h1 span{color:#ffc629}.hero-slogan{font-size:clamp(22px,3vw,38px);font-style:italic;font-weight:800;text-align:center;color:white;text-shadow:0 3px 12px #000;transform:rotate(-3deg)}.hero-slogan strong{color:#ffd02e;font-size:1.16em}.clock{min-width:190px;text-align:center;color:#ffcf32;border:1px solid rgba(255,202,54,.65);background:rgba(3,10,22,.82);box-shadow:0 0 22px rgba(255,194,39,.18);border-radius:14px}
+.announcement{background:rgba(8,17,31,.82);border-color:rgba(255,198,64,.55);backdrop-filter:blur(8px)}.status-banner{text-align:center;background:rgba(3,17,30,.84);border:1px solid rgba(74,171,255,.5)}
+.entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch;margin:22px 0}.entry-grid .panel{margin:0;min-width:0;padding:22px;background:linear-gradient(145deg,rgba(3,16,33,.94),rgba(4,9,21,.91));backdrop-filter:blur(9px);border-radius:22px;min-height:250px}.player-panel{border:2px solid #12aaff;box-shadow:0 0 0 1px rgba(18,170,255,.25),0 0 28px rgba(0,157,255,.24),inset 0 0 22px rgba(0,150,255,.08)}.adm-panel{border:2px solid #f5c12d;box-shadow:0 0 0 1px rgba(255,199,42,.24),0 0 28px rgba(255,190,20,.22),inset 0 0 22px rgba(255,190,20,.07)}
+.entry-grid .panel h2{font-size:clamp(16px,1.8vw,22px);font-weight:950;justify-content:center;text-align:center;margin:0 0 18px;color:#f6fbff}.player-panel h2 span{color:#28baff}.adm-panel h2{color:#ffd33e!important}.adm-panel h2 span{color:#ffd33e}
+.form,.adm-check-form{display:grid;grid-template-columns:1fr 1fr;gap:11px}.form input,.adm-check-form input,.form select,.adm-check-form select{background:#f8fbff;color:#101827;border:1px solid #d7e2f1;font-weight:650;border-radius:12px;min-height:48px}.form input::placeholder,.adm-check-form input::placeholder{color:#596578}.form button,.adm-check-form button{grid-column:1/-1;min-height:52px;border-radius:13px;font-size:17px;font-weight:900}.player-panel button{background:linear-gradient(135deg,#19b9ff,#0066d9);border-color:#38c2ff;color:#fff;box-shadow:0 7px 20px rgba(0,145,255,.35)}.adm-panel button{background:linear-gradient(135deg,#ffe45c,#e9a900);border-color:#ffdc42;color:#201700;box-shadow:0 7px 20px rgba(255,190,0,.3)}
+/* Animação de bola exclusiva do campo de nome dos jogadores (painel azul). */
+.player-name-wrap{position:relative;grid-column:1/-1;min-width:0}
+.player-name-wrap input{width:100%;padding-right:88px}
+.player-ball{position:absolute;right:48px;top:50%;font-size:25px;line-height:1;opacity:0;pointer-events:none;transform:translateY(-50%) scale(.55) rotate(-120deg)}
+.player-name-status{position:absolute;right:13px;top:50%;transform:translateY(-50%);width:27px;height:27px;display:none;align-items:center;justify-content:center;border-radius:50%;font-size:20px;font-weight:1000;line-height:1;pointer-events:none}
+.player-name-status.valid{display:flex;color:#087b35;background:#d9ffe5;border:1px solid #20b65a}
+.player-name-status.invalid{display:flex;color:#b42318;background:#ffe1df;border:1px solid #e45b52}
+.player-name-wrap.is-typing .player-ball{opacity:1;animation:playerBallBounce .85s cubic-bezier(.45,.05,.55,.95) infinite}
+@keyframes playerBallBounce{0%,100%{transform:translateY(-50%) scale(1) rotate(-18deg)}50%{transform:translateY(calc(-50% - 7px)) scale(1.08) rotate(28deg)}}
+@media(prefers-reduced-motion:reduce){.player-name-wrap.is-typing .player-ball{animation:none;transform:translateY(-50%)}}
+.adm-name-wrap{grid-column:1/-1}.adm-check-form #admJoinCode{grid-column:1/-1}.adm-check-form #admRole{grid-column:1/-1}.adm-roster{display:block;margin-top:12px;text-align:center;color:#f3d98d;line-height:1.5}.adm-result{grid-column:1/-1;text-align:center}.adm-result.success{color:#7aff9d}.adm-result.error{color:#ff9292}
+.metric-strip{margin:14px 0;grid-template-columns:repeat(3,1fr)}.metric-strip .card{background:rgba(4,13,26,.86);border:1px solid rgba(255,195,36,.5);text-align:center;border-radius:16px}.metric-strip .metric{color:#ffcf37;background:none;-webkit-text-fill-color:#ffcf37;text-shadow:0 0 14px rgba(255,194,39,.22)}.queue-panel{background:rgba(4,13,26,.9);border:1px solid rgba(255,196,47,.4);backdrop-filter:blur(10px)}.queue-panel h2{color:#ffd34a}.foot{color:#fff;text-shadow:0 2px 8px #000;font-weight:700}
+@media(max-width:760px){body{background-attachment:scroll}.hero-head{grid-template-columns:1fr auto;gap:12px}.hero-slogan{grid-column:1/-1;grid-row:2;text-align:left}.brand-mark{width:62px;height:62px;font-size:34px}.clock{min-width:0;padding:8px;font-size:12px}.entry-grid{grid-template-columns:1fr;gap:14px}.entry-grid .panel{padding:17px}.form,.adm-check-form{grid-template-columns:1fr}.form button,.adm-check-form button,.adm-name-wrap,.adm-check-form #admJoinCode,.adm-check-form #admRole{grid-column:1}.metric-strip{gap:8px}.metric-strip .card{padding:10px}.metric-strip .metric{font-size:20px}.countdown-grid{gap:6px}.countdown-grid>div{padding:9px 2px}.countdown-grid span{font-size:9px}}
+
+
+.daily-verse{margin-top:9px;padding:9px 11px;border-top:1px solid rgba(255,207,50,.35);max-width:340px;margin-left:auto;text-align:center;white-space:normal}
+.verse-label{font-size:9px;letter-spacing:1.5px;font-weight:900;color:#ffe28a;margin-bottom:4px}
+#verseText{font-size:12px;line-height:1.35;color:#fff;font-weight:700;text-shadow:0 1px 5px #000}
+.verse-ref{font-size:10px;color:#ffd34d;font-weight:900;margin-top:4px}
+@media(max-width:760px){.daily-verse{max-width:none;margin-left:0;padding:7px 4px}.verse-label{font-size:8px}#verseText{font-size:11px}}
+
+.location-panel{display:flex;align-items:center;gap:14px;margin:14px 0;padding:16px 18px;border:1px solid rgba(255,207,50,.45);background:linear-gradient(110deg,rgba(8,24,42,.96),rgba(18,42,61,.9));box-shadow:0 8px 26px rgba(0,0,0,.25)}
+.location-icon{font-size:30px;filter:drop-shadow(0 0 8px rgba(255,207,50,.4))}
+.location-info{flex:1;min-width:0}.location-label{font-size:10px;letter-spacing:1.8px;font-weight:900;color:#ffd34d}.location-info h2{margin:3px 0;font-size:19px;color:#fff}
+.location-link{display:inline-flex;align-items:center;justify-content:center;padding:11px 15px;border-radius:10px;background:linear-gradient(135deg,#ffd34d,#e7a91b);color:#172235;font-weight:900;text-decoration:none;text-align:center;box-shadow:0 4px 14px rgba(231,169,27,.2)}
+.location-link:hover{filter:brightness(1.08);transform:translateY(-1px)}
+@media(max-width:600px){.location-panel{flex-wrap:wrap}.location-info{flex:1 1 calc(100% - 55px)}.location-link{width:100%}}
+
+</style>
+</head>
+<body><main class="site-shell">
+<header class="hero-head">
+  <div class="brand-lockup"><div class="brand-mark">⚽</div><div><div class="brand-kicker">JUNTOS PELO ESPORTE</div><h1>PELADA <span>ONLINE</span></h1><div class="sub">Lista automática • ordem de chegada</div></div></div>
+  <div class="hero-slogan">Amizade, Respeito<br><strong>e Futebol!</strong></div>
+  <div class="clock"><div id="weekday" style="font-size:18px;text-transform:capitalize">Carregando dia da semana...</div><div id="clock">--/--/---- --:--:--</div><div class="sub">Horário de Natal – RN</div><div class="daily-verse" aria-live="polite"><div class="verse-label">✝ VERSÍCULO DO MOMENTO</div><div id="verseText">“O Senhor é meu pastor e nada me faltará.”</div><div id="verseRef" class="verse-ref">Salmos 23:1</div></div></div>
+</header>
+<section class="panel location-panel" aria-label="Localização da pelada">
+ <div class="location-icon" aria-hidden="true">📍</div>
+ <div class="location-info"><div class="location-label">LOCAL DA PELADA</div><h2>Quadra QJ Alvorada</h2><div class="muted">Ponto de encontro dos jogadores</div></div>
+ <a class="location-link" href="https://www.google.com/maps/search/?api=1&query=Quadra%20QJ%20Alvorada" target="_blank" rel="noopener noreferrer">📍 Ver no Google Maps</a>
+</section>
+<section class="card countdown-panel" aria-live="polite">
+ <div id="headlineStatus" class="countdown-headline">LISTA ABERTA PARA INSCRIÇÃO</div>
+ <div id="countdownLabel" class="countdown-label">TEMPO RESTANTE ATÉ DOMINGO ÀS 00:00</div>
+ <div class="countdown-grid">
+  <div><strong id="cdDays">00</strong><span>DIAS</span></div>
+  <div><strong id="cdHours">00</strong><span>HORAS</span></div>
+  <div><strong id="cdMinutes">00</strong><span>MINUTOS</span></div>
+  <div><strong id="cdSeconds">00</strong><span>SEGUNDOS</span></div>
+ </div>
+ <div id="scheduleMessage" class="countdown-foot">A lista fecha domingo às 00:00. A manutenção começa às 00:01 e reabre segunda-feira às 12:00.</div>
+</section>
+<div id="statusNotice" class="notice status-banner">Carregando conexão com o banco de dados...</div>
+<div id="capacityNotice" class="notice closed" style="display:none">🔒 LISTA CHEIA. Os jogadores não podem acrescentar novos nomes. ADMs podem acrescentar mais nomes acima da quantidade de 25 pessoas.</div>
+<div id="keeperNotice" class="notice warn">⚠️ ATENÇÃO: nenhum goleiro cadastrado na lista!</div>
+<section class="entry-grid">
+ <section class="panel player-panel"><h2>♟ ENTRADA <span>DE JOGADORES</span></h2>
+  <form id="joinForm" class="form player-form"><div id="playerNameWrap" class="player-name-wrap"><input id="playerName" list="playerNameSuggestions" maxlength="60" minlength="2" placeholder="Digite as 3 primeiras letras do nome" autocomplete="off" required><span class="player-ball" aria-hidden="true">⚽</span><span id="playerNameStatus" class="player-name-status" aria-live="polite" aria-label="Aguardando nome completo"></span><datalist id="playerNameSuggestions"></datalist></div><select id="role"><option value="false">Jogador de linha</option><option value="true">🧤 Goleiro</option></select><button id="joinBtn" type="submit">➜ Entrar na Lista</button></form>
+  <div class="muted" style="margin-top:10px">Escolha sua posição e entre na fila por ordem de chegada.</div>
+ </section>
+ <section class="panel adm-panel"><h2>♛ ENTRADA EXCLUSIVA <span>PARA ADMs</span></h2>
+  <form id="admJoinForm" class="adm-check-form">
+   <div class="adm-name-wrap"><input id="admJoinName" list="admNameSuggestions" maxlength="60" placeholder="Digite as 3 primeiras letras do ADM" autocomplete="off" required><span id="admNameValid" class="adm-name-valid" aria-label="Nome de ADM reconhecido" title="Nome de ADM reconhecido">✓</span><span id="admNameInvalid" class="adm-name-invalid" aria-label="Nome não reconhecido como ADM" title="Nome não reconhecido como ADM">✕</span><datalist id="admNameSuggestions"></datalist></div>
+   <div class="adm-code-wrap"><input id="admJoinCode" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Código individual (4 dígitos)" autocomplete="off" required aria-describedby="admCodeStatus"><span id="admCodeStatus" class="adm-code-status" aria-live="polite" aria-label="Aguardando código"></span></div>
+   <select id="admRole" aria-label="Escolha a posição do ADM"><option value="false">Jogador de linha</option><option value="true">🧤 Goleiro</option></select>
+   <button id="admJoinBtn" type="submit">♛ Entrar na Lista</button>
+  </form>
+  <div id="admJoinResult" class="adm-result" aria-live="polite"></div>
+  <div class="muted adm-roster">ADMs: Marcos Vinicius • Lins Fischer • Carlos Daniel • Anderson Silva • Artur Vitor • Elieser Henrique • João Tenório</div>
+ </section>
+</section>
+<section class="cards metric-strip">
+ <div class="card"><div class="muted">👥 Lista atual</div><div class="metric" id="count">0/25</div></div>
+ <div class="card"><div class="muted">🧤 Goleiros</div><div class="metric" id="keepers">0</div></div>
+ <div class="card"><div class="muted">⚠️ Vagas disponíveis</div><div class="metric" id="vacancies">25</div></div>
+</section>
+<section class="panel queue-panel"><h2>📋 LISTA ATUAL</h2><div class="notice warn">📢 Para retirar seu nome da lista, solicite ao ADM Lins Fischer.</div><div class="actions" style="margin-bottom:14px"><button class="secondary" id="pdfBtn">Baixar lista em PDF</button><button class="secondary" id="refreshBtn">Atualizar lista</button></div><div id="queue" class="list"><div class="empty">Carregando jogadores...</div></div></section>
+<div class="foot">Bora pra Pelada! • Esporte é vida! • Lista compartilhada e sincronizada pelo banco de dados • limite comum de 25 jogadores; ADMs podem acrescentar nomes extras</div>
+</main>
+<script>
+window.supabaseReady.then(async () => {
+  const SUPABASE_URL = "https://hsrzvjwygzoleylunihi.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_04GxH8RQgOJXlrROGPugew_GrHcTMy8";
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  let players = [], isOpen = false, isFull = false;
+  const $ = id => document.getElementById(id);
+
+  function updateClock() {
+    const now = new Date();
+    $('weekday').textContent = new Intl.DateTimeFormat('pt-BR', {timeZone:'America/Fortaleza', weekday:'long'}).format(now);
+    $('clock').textContent = new Intl.DateTimeFormat('pt-BR', {timeZone:'America/Fortaleza', day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit'}).format(now);
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  function fortalezaParts(date = new Date()) {
+    const parts = new Intl.DateTimeFormat('en-GB', {timeZone:'America/Fortaleza', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'}).formatToParts(date);
+    const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+    return {year:Number(values.year), month:Number(values.month), day:Number(values.day), hour:Number(values.hour), minute:Number(values.minute), second:Number(values.second)};
+  }
+  function fortalezaTarget(parts, hour) {
+    // Natal/RN permanece em UTC-3; converte o horário local-alvo para um instante UTC.
+    return new Date(Date.UTC(parts.year, parts.month - 1, parts.day, hour + 3, 0, 0));
+  }
+  function updateCountdown() {
+    const now = new Date();
+    const local = fortalezaParts(now);
+    const localMidnightUtc = Date.UTC(local.year, local.month - 1, local.day, 3, 0, 0);
+    const weekday = new Date(localMidnightUtc).getUTCDay();
+    let target;
+    let label;
+    if (isOpen) {
+      const daysUntilSunday = 7 - weekday;
+      const sunday = new Date(localMidnightUtc + daysUntilSunday * 86400000);
+      target = fortalezaTarget({year:sunday.getUTCFullYear(), month:sunday.getUTCMonth()+1, day:sunday.getUTCDate()}, 0);
+      label = 'TEMPO RESTANTE ATÉ DOMINGO ÀS 00:00';
+    } else {
+      const addDays = weekday === 0 ? 1 : 0;
+      const monday = new Date(localMidnightUtc + addDays * 86400000);
+      target = fortalezaTarget({year:monday.getUTCFullYear(), month:monday.getUTCMonth()+1, day:monday.getUTCDate()}, 12);
+      label = 'TEMPO ATÉ A REABERTURA — SEGUNDA-FEIRA ÀS 12:00';
+    }
+    const totalSeconds = Math.max(0, Math.floor((target.getTime() - now.getTime()) / 1000));
+    const values = [Math.floor(totalSeconds/86400), Math.floor((totalSeconds%86400)/3600), Math.floor((totalSeconds%3600)/60), totalSeconds%60];
+    ['cdDays','cdHours','cdMinutes','cdSeconds'].forEach((id,index) => { $(id).textContent = String(values[index]).padStart(2,'0'); });
+    $('countdownLabel').textContent = label;
+    $('scheduleMessage').textContent = isOpen
+      ? 'A lista fecha domingo às 00:00. A manutenção começa às 00:01 e a reabertura será segunda-feira às 12:00.'
+      : 'Lista fechada para manutenção. Reabertura automática segunda-feira às 12:00.';
+  }
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  // Versículos bíblicos alternados automaticamente a cada 30 segundos.
+  const bibleVerses = [
+    {text:'O Senhor é meu pastor e nada me faltará.', ref:'Salmos 23:1'},
+    {text:'Tudo posso naquele que me fortalece.', ref:'Filipenses 4:13'},
+    {text:'Porque Deus amou o mundo de tal maneira...', ref:'João 3:16'},
+    {text:'Sede fortes e corajosos; não temais.', ref:'Deuteronômio 31:6'},
+    {text:'Entrega o teu caminho ao Senhor; confia nele.', ref:'Salmos 37:5'},
+    {text:'O amor é paciente, o amor é bondoso.', ref:'1 Coríntios 13:4'},
+    {text:'A alegria do Senhor é a vossa força.', ref:'Neemias 8:10'},
+    {text:'Confia no Senhor de todo o teu coração.', ref:'Provérbios 3:5'},
+    {text:'Não temas, porque eu sou contigo.', ref:'Isaías 41:10'},
+    {text:'Tudo tem o seu tempo determinado.', ref:'Eclesiastes 3:1'},
+    {text:'O Senhor é a minha luz e a minha salvação.', ref:'Salmos 27:1'},
+    {text:'Em tudo dai graças.', ref:'1 Tessalonicenses 5:18'},
+    {text:'Aquele que habita no esconderijo do Altíssimo descansará à sombra do Onipotente.', ref:'Salmos 91:1'},
+    {text:'Direi do Senhor: Ele é o meu Deus, o meu refúgio e a minha fortaleza.', ref:'Salmos 91:2'},
+    {text:'Ele te cobrirá com as suas penas, e debaixo das suas asas estarás seguro.', ref:'Salmos 91:4'},
+    {text:'Mil cairão ao teu lado, e dez mil à tua direita, mas tu não serás atingido.', ref:'Salmos 91:7'},
+    {text:'Porque aos seus anjos dará ordem a teu respeito, para te guardarem em todos os teus caminhos.', ref:'Salmos 91:11'},
+    {text:'Eu o livrarei e o colocarei em segurança, porque conhece o meu nome.', ref:'Salmos 91:14'},
+    {text:'Estarei com ele na angústia; eu o livrarei e o honrarei.', ref:'Salmos 91:15'},
+    {text:'Eu o saciarei com longevidade e lhe mostrarei a minha salvação.', ref:'Salmos 91:16'}
+  ];
+  let verseIndex = 0;
+  function showVerse(){
+    const verse = bibleVerses[verseIndex];
+    $('verseText').textContent = '“' + verse.text + '”';
+    $('verseRef').textContent = verse.ref;
+    verseIndex = (verseIndex + 1) % bibleVerses.length;
+  }
+  showVerse();
+  setInterval(showVerse, 15000);
+
+  // Formata automaticamente cada palavra com inicial maiúscula nos campos de nome.
+  function capitalizeNameWords(value) {
+    return String(value || '').toLocaleLowerCase('pt-BR')
+      .replace(/(^|[\s'-])(\p{L})/gu, (_, separator, letter) => separator + letter.toLocaleUpperCase('pt-BR'));
+  }
+
+  // Mostra a bola animada somente enquanto o nome é digitado no formulário de jogadores.
+  $('playerName').addEventListener('input', () => {
+    const playerInput = $('playerName');
+    const formattedPlayerName = capitalizeNameWords(playerInput.value);
+    if (playerInput.value !== formattedPlayerName) {
+      const cursor = playerInput.selectionStart;
+      playerInput.value = formattedPlayerName;
+      if (cursor !== null) playerInput.setSelectionRange(cursor, cursor);
+    }
+    const value = playerInput.value;
+    $('playerNameWrap').classList.toggle('is-typing', Boolean(value.trim()));
+    const complete = isValidFullName(value);
+    const status = $('playerNameStatus');
+    status.classList.toggle('valid', Boolean(value.trim()) && complete);
+    status.classList.toggle('invalid', Boolean(value.trim()) && !complete);
+    status.textContent = !value.trim() ? '' : (complete ? '✓' : '✕');
+    status.setAttribute('aria-label', !value.trim() ? 'Aguardando nome completo' : (complete ? 'Nome e sobrenome corretos' : 'Digite nome e sobrenome'));
+    $('playerName').setAttribute('aria-invalid', value.trim() && !complete ? 'true' : 'false');
+    $('playerName').setCustomValidity(value.trim() && !complete ? 'Use nome e sobrenome com a primeira letra maiúscula (ex.: João Silva).' : '');
+  });
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+    }[char]));
+  }
+
+  const ADM_CANONICAL_NAMES = new Map([
+    'Marcos Vinicius',
+    'Lins Fischer',
+    'Carlos Daniel',
+    'Anderson Silva',
+    'Artur Vitor',
+    'Elieser Henrique',
+    'João Tenório'
+  ].map(name => [normalizePersonName(name), name]));
+
+  // Autocomplete: sugere nomes cadastrados após as três primeiras letras.
+  const playerNameCatalog = new Map();
+  function firstThreeLetters(value) {
+    return normalizePersonName(value).replace(/[^\p{L}]/gu, '').slice(0, 3);
+  }
+  function updateNameSuggestions(inputId, datalistId, catalog) {
+    const input = $(inputId);
+    const datalist = $(datalistId);
+    const prefix = firstThreeLetters(input.value);
+    datalist.replaceChildren();
+    if (prefix.length < 3) return;
+    const matches = [...catalog.values()]
+      .filter(name => firstThreeLetters(name) === prefix)
+      .sort((a, b) => a.localeCompare(b, 'pt-BR'))
+      .slice(0, 12);
+    matches.forEach(name => {
+      const option = document.createElement('option');
+      option.value = name;
+      datalist.appendChild(option);
+    });
+  }
+  function updatePlayerSuggestions() {
+    updateNameSuggestions('playerName', 'playerNameSuggestions', playerNameCatalog);
+  }
+  function updateAdmSuggestions() {
+    updateNameSuggestions('admJoinName', 'admNameSuggestions', ADM_CANONICAL_NAMES);
+  }
+  $('playerName').addEventListener('input', updatePlayerSuggestions);
+  $('admJoinName').addEventListener('input', updateAdmSuggestions);
+  async function loadPlayerNameCatalog() {
+    try {
+      const {data, error} = await db.from('pelada_players').select('name').order('name').limit(1000);
+      if (error) throw error;
+      (data || []).forEach(row => {
+        if (row.name) playerNameCatalog.set(normalizePersonName(row.name), row.name);
+      });
+      updatePlayerSuggestions();
+    } catch (error) {
+      console.warn('Não foi possível carregar as sugestões de jogadores:', error);
+    }
+  }
+
+  function hasFirstAndLastName(value) {
+    const parts = String(value || '').trim().split(/\s+/).filter(Boolean);
+    if (parts.length < 2) return false;
+    const firstNameLetters = (parts[0].match(/[\p{L}]/gu) || []).length;
+    const surnameLetters = (parts[parts.length - 1].match(/[\p{L}]/gu) || []).length;
+    return firstNameLetters >= 1 && surnameLetters >= 2;
+  }
+
+  // Exige inicial maiúscula no primeiro nome e no sobrenome.
+  function hasCapitalizedNameInitials(value) {
+    const parts = String(value || '').trim().split(/\s+/).filter(Boolean);
+    if (parts.length < 2) return false;
+    return /^\p{Lu}/u.test(parts[0]) && /^\p{Lu}/u.test(parts[parts.length - 1]);
+  }
+
+  function isValidFullName(value) {
+    return hasFirstAndLastName(value) && hasCapitalizedNameInitials(value);
+  }
+
+  function normalizePersonName(value) {
+    return String(value || '').trim().replace(/\s+ADM$/i, '')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLocaleLowerCase('pt-BR').replace(/\s+/g, ' ');
+  }
+
+  function isAdm(playerName) {
+    return ADM_CANONICAL_NAMES.has(normalizePersonName(playerName));
+  }
+
+  function displayPlayerName(playerName) {
+    const normalized = normalizePersonName(playerName);
+    return ADM_CANONICAL_NAMES.get(normalized) || playerName || 'Jogador';
+  }
+
+  // Os códigos individuais dos ADMs são validados exclusivamente no servidor Supabase.
+
+  // Reconhecimento instantâneo do nome cadastrado como ADM.
+  $('admJoinName').addEventListener('input', () => {
+    const admInput = $('admJoinName');
+    const formattedAdmName = capitalizeNameWords(admInput.value);
+    if (admInput.value !== formattedAdmName) {
+      const cursor = admInput.selectionStart;
+      admInput.value = formattedAdmName;
+      if (cursor !== null) admInput.setSelectionRange(cursor, cursor);
+    }
+    const value = admInput.value;
+    const hasText = Boolean(value.trim());
+    const complete = isValidFullName(value);
+    const recognized = complete && ADM_CANONICAL_NAMES.has(normalizePersonName(value));
+    $('admNameValid').classList.toggle('show', recognized);
+    $('admNameInvalid').classList.toggle('show', hasText && !recognized);
+    $('admJoinName').setAttribute('aria-invalid', hasText && !recognized ? 'true' : 'false');
+    $('admJoinName').setCustomValidity(hasText && !complete ? 'Use nome e sobrenome com a primeira letra maiúscula (ex.: João Silva).' : '');
+  });
+
+  let admCodeCheckSequence = 0;
+  function setAdmCodeFeedback(state, message = '') {
+    const indicator = $('admCodeStatus');
+    indicator.className = 'adm-code-status' + (state ? ' ' + state : '');
+    indicator.textContent = state === 'valid' ? '✓' : state === 'invalid' ? '✕' : state === 'checking' ? '…' : '';
+    indicator.setAttribute('aria-label', message || (state === 'valid' ? 'Código correto' : state === 'invalid' ? 'Código incorreto' : state === 'checking' ? 'Verificando código' : 'Aguardando código'));
+  }
+
+  $('admJoinName').addEventListener('input', () => {
+    admCodeCheckSequence++;
+    setAdmCodeFeedback('');
+  });
+
+  $('admJoinCode').addEventListener('input', async () => {
+    const sequence = ++admCodeCheckSequence;
+    const typedCode = $('admJoinCode').value;
+    const canonicalName = ADM_CANONICAL_NAMES.get(normalizePersonName($('admJoinName').value.trim()));
+    if (!typedCode) { setAdmCodeFeedback(''); return; }
+    if (!canonicalName) { setAdmCodeFeedback('invalid', 'Selecione um nome de ADM válido'); return; }
+    if (!/^\d{4}$/.test(typedCode)) { setAdmCodeFeedback(''); return; }
+    setAdmCodeFeedback('checking');
+    try {
+      const response = await fetch(`${SUPABASE_URL}/functions/v1/pelada-adm-entry`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` },
+        body: JSON.stringify({ action: 'check-code', name: canonicalName, pin: typedCode })
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (sequence !== admCodeCheckSequence) return;
+      setAdmCodeFeedback(response.ok && payload.valid ? 'valid' : 'invalid', response.ok && payload.valid ? 'Código correto' : (payload.error || 'Código incorreto'));
+    } catch (_) {
+      if (sequence === admCodeCheckSequence) setAdmCodeFeedback('invalid', 'Não foi possível verificar agora');
+    }
+  });
+
+  async function addPlayerToQueue(name, goalkeeper = false) {
+    const {data: existing, error: findError} = await db.from('pelada_players')
+      .select('id').eq('normalized_name', normalizePersonName(name)).maybeSingle();
+    if (findError) throw findError;
+    let playerId = existing?.id;
+    if (!playerId) {
+      const {data: newPlayer, error: insertError} = await db.from('pelada_players')
+        .insert({name: displayPlayerName(name)}).select('id').single();
+      if (insertError) throw insertError;
+      playerId = newPlayer.id;
+    }
+    const {error} = await db.from('pelada_queue').insert({player_id:playerId, is_goalkeeper:goalkeeper});
+    if (error) throw error;
+  }
+
+  $('admJoinForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const typedName = $('admJoinName').value.trim();
+    const typedCode = $('admJoinCode').value;
+    const goalkeeper = $('admRole').value === 'true';
+    const canonicalName = isValidFullName(typedName) ? ADM_CANONICAL_NAMES.get(normalizePersonName(typedName)) : null;
+    const result = $('admJoinResult');
+    if (!isValidFullName(typedName)) {
+      result.className = 'adm-result error';
+      result.textContent = 'Use nome e sobrenome do ADM com a primeira letra maiúscula (ex.: Lins Fischer).';
+      $('admJoinName').focus();
+      return;
+    }
+    if (!canonicalName || !/^\d{4}$/.test(typedCode)) {
+      result.className = 'adm-result error';
+      result.textContent = 'Selecione um ADM cadastrado e informe o código individual de 4 dígitos.';
+      $('admJoinCode').value = '';
+      return;
+    }
+    $('admJoinBtn').disabled = true;
+    try {
+      const response = await fetch(`${SUPABASE_URL}/functions/v1/pelada-adm-entry`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_KEY,
+          'Authorization': `Bearer ${SUPABASE_KEY}`
+        },
+        body: JSON.stringify({ name: canonicalName, pin: typedCode, is_goalkeeper: goalkeeper })
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || 'Não foi possível validar o código do ADM.');
+      result.className = 'adm-result success';
+      result.textContent = `✓ ${payload.name || canonicalName} entrou na lista como ADM (${goalkeeper ? 'goleiro' : 'jogador de linha'}).`;
+      $('admJoinName').value = '';
+      $('admJoinName').dispatchEvent(new Event('input'));
+      $('admRole').value = 'false';
+      $('admJoinCode').value = '';
+      setAdmCodeFeedback('');
+      await loadQueue();
+    } catch (error) {
+      result.className = 'adm-result error';
+      result.textContent = error.message || 'Não foi possível adicionar o ADM. Tente novamente.';
+    } finally {
+      $('admJoinBtn').disabled = false;
+      await loadStatus();
+    }
+  });
+
+  function showConnectionError(message) {
+    $('statusNotice').className = 'notice closed';
+    $('statusNotice').textContent = message;
+  }
+
+  async function loadStatus() {
+    try {
+      const {data, error} = await db.rpc('pelada_queue_status');
+      if (error) throw error;
+      const status = Array.isArray(data) ? data[0] : data;
+      if (!status) throw new Error('O servidor não retornou o status da lista.');
+      isOpen = !!status.is_open;
+      const count = Number(status.player_count || 0);
+      const keepers = Number(status.goalkeeper_count || 0);
+      isFull = count >= 25;
+      $('count').textContent = `${count}/25`;
+      $('keepers').textContent = keepers;
+      $('vacancies').textContent = Math.max(0, 25 - count);
+      $('statusNotice').className = 'notice status-banner ' + (isOpen && !isFull ? 'good' : 'closed');
+      $('statusNotice').textContent = !isOpen
+        ? '🔒 LISTA FECHADA PARA MANUTENÇÃO. Reabre segunda-feira às 12:00.'
+        : isFull
+          ? '🔒 LISTA CHEIA. Jogadores bloqueados; somente ADMs podem acrescentar mais nomes acima de 25 pessoas.'
+          : '🟢 LISTA ABERTA PARA INSCRIÇÃO.';
+      $('headlineStatus').textContent = !isOpen ? 'LISTA FECHADA PARA MANUTENÇÃO' : (isFull ? 'LISTA CHEIA — ACESSO EXTRA PARA ADMS' : 'LISTA ABERTA PARA INSCRIÇÃO');
+      $('headlineStatus').style.color = !isOpen ? '#ffaaaa' : (isFull ? '#ffd34a' : '#8af0ba');
+      $('capacityNotice').style.display = isFull ? 'block' : 'none';
+      $('keeperNotice').style.display = keepers === 0 ? 'block' : 'none';
+      $('joinBtn').disabled = !isOpen || isFull;
+      updateCountdown();
+    } catch (error) {
+      showConnectionError('Não foi possível consultar o status da lista. Toque em “Atualizar lista” e confira sua conexão.');
+      console.error('Erro no status Supabase:', error);
+    }
+  }
+
+  async function loadQueue() {
+    $('queue').innerHTML = '<div class="empty">Atualizando jogadores...</div>';
+    try {
+      const {data, error} = await db.from('pelada_queue')
+        .select('id,is_goalkeeper,arrived_at,player:pelada_players(name)')
+        .order('arrived_at', {ascending:true});
+      if (error) throw error;
+      players = data || [];
+      players.forEach(item => {
+        const playerName = item.player?.name;
+        if (playerName) playerNameCatalog.set(normalizePersonName(playerName), playerName);
+      });
+      updatePlayerSuggestions();
+      isFull = players.length >= 25;
+      $('queue').innerHTML = players.length ? players.map((player, index) => `
+        <div class="person">
+          <div class="left">
+            <div class="num">${index + 1}</div>
+            <div>
+              <span class="name ${isAdm(player.player?.name) ? 'adm-name' : ''}">${escapeHtml(displayPlayerName(player.player?.name))}</span>
+              ${isAdm(player.player?.name) ? '<span class="adm-crown" title="Administrador" aria-label="Administrador">♛</span><span class="adm-tag">ADM</span>' : `<span class="player-initials" style="color:hsl(${Math.round(index * 360 / Math.max(players.length, 1))} 92% 70%)" title="Identificação do jogador">${escapeHtml((displayPlayerName(player.player?.name).trim().split(/\s+/)[0] || '').replace(/[^\p{L}]/gu,'').slice(0,3))}</span>`}
+              ${isFull ? '<span class="full-lock" title="Lista cheia — inscrições comuns bloqueadas" aria-label="Lista cheia">🔒</span>' : ''}
+              ${player.is_goalkeeper ? '<span class="tag">🧤 GOLEIRO</span>' : ''}
+              <div class="muted">${new Intl.DateTimeFormat('pt-BR', {timeZone:'America/Fortaleza', day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit'}).format(new Date(player.arrived_at))} • entrada na lista</div>
+            </div>
+          </div>
+        </div>`).join('') : '<div class="empty">Nenhum jogador na fila ainda.</div>';
+    } catch (error) {
+      players = [];
+      $('queue').innerHTML = '<div class="empty">Não foi possível carregar os jogadores. Verifique a conexão e toque em “Atualizar lista”.</div>';
+      console.error('Erro ao carregar fila Supabase:', error);
+    }
+    await loadStatus();
+  }
+
+  $('joinForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const name = $('playerName').value.trim();
+    const goalkeeper = $('role').value === 'true';
+    if (!name) return;
+    if (!isValidFullName(name)) {
+      alert('Digite nome e sobrenome com a primeira letra maiúscula (ex.: João Silva).');
+      $('playerName').focus();
+      return;
+    }
+    if (isAdm(name)) {
+      alert('Administradores devem entrar pela área exclusiva “Entrada para ADMs”, usando o código ADM.');
+      $('playerName').value = '';
+      return;
+    }
+    $('joinBtn').disabled = true;
+    try {
+      await addPlayerToQueue(name, goalkeeper);
+      $('playerName').value = '';
+      $('playerNameStatus').textContent = '';
+      $('playerNameStatus').classList.remove('valid', 'invalid');
+      await loadQueue();
+    } catch (error) {
+      const message = String(error.message || error);
+      alert(message.includes('Limite de 25') ? 'A lista já atingiu o limite de 25 jogadores. Somente ADMs podem acrescentar nomes extras.'
+        : message.includes('fechada') ? 'A lista está fechada para manutenção. Reabre segunda-feira às 12:00.'
+        : message.toLowerCase().includes('duplicate') ? 'Este jogador já está na lista.'
+        : 'Não foi possível adicionar. Verifique a conexão e tente novamente. Detalhe: ' + message);
+    } finally {
+      await loadStatus();
+    }
+  });
+
+  $('refreshBtn').addEventListener('click', loadQueue);
+
+  $('pdfBtn').addEventListener('click', () => {
+    try {
+      if (!window.jspdf?.jsPDF) {
+        alert('O gerador de PDF não carregou. Abra o Pelada Online no Google Chrome com internet ativa e tente novamente.');
+        return;
+      }
+      const {jsPDF} = window.jspdf;
+      const doc = new jsPDF();
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(18);
+      doc.text('PELADA ONLINE', 14, 18);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(10);
+      doc.text('Lista de jogadores • ' + new Intl.DateTimeFormat('pt-BR', {timeZone:'America/Fortaleza', dateStyle:'short', timeStyle:'short'}).format(new Date()), 14, 26);
+      doc.text(`Total: ${players.length}/25    Goleiros: ${players.filter(player => player.is_goalkeeper).length}`, 14, 33);
+      let y = 43;
+      doc.setFontSize(11);
+      players.forEach((player, index) => {
+        if (y > 280) { doc.addPage(); y = 20; }
+        const playerName = displayPlayerName(player.player?.name);
+        if (isAdm(playerName)) doc.setTextColor(190, 135, 20);
+        else doc.setTextColor(25, 35, 50);
+        doc.text(`${index + 1}. ${playerName}${isAdm(playerName) ? '  ADM' : ''}${player.is_goalkeeper ? ' - GOLEIRO' : ''}`, 14, y);
+        doc.setTextColor(25, 35, 50);
+        doc.text(new Intl.DateTimeFormat('pt-BR', {timeZone:'America/Fortaleza', day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit'}).format(new Date(player.arrived_at)), 185, y, {align:'right'});
+        y += 8;
+      });
+      if (!players.some(player => player.is_goalkeeper)) {
+        doc.setTextColor(180, 40, 40);
+        doc.text('ATENÇÃO: nenhum goleiro cadastrado.', 14, y + 5);
+      }
+      doc.save('lista-pelada-atualizada.pdf');
+    } catch (error) {
+      alert('Não foi possível gerar o PDF neste navegador. Abra o site no Google Chrome e tente novamente.');
+      console.error('Erro ao gerar PDF:', error);
+    }
+  });
+
+  db.channel('pelada-live-queue')
+    .on('postgres_changes', {event:'*', schema:'public', table:'pelada_queue'}, loadQueue)
+    .subscribe();
+
+  await Promise.all([loadQueue(), loadStatus(), loadPlayerNameCatalog()]);
+  setInterval(loadStatus, 30000);
+}).catch(error => {
+  const notice = document.getElementById('statusNotice');
+  if (notice) {
+    notice.className = 'notice closed';
+    notice.textContent = 'Falha ao iniciar a conexão. Abra este arquivo no Google Chrome com internet ativa. ' + (error?.message || '');
+  }
+  const queue = document.getElementById('queue');
+  if (queue) queue.innerHTML = '<div class="empty">A conexão não foi iniciada. Abra o HTML no Google Chrome e atualize a página.</div>';
+  const button = document.getElementById('joinBtn');
+  if (button) button.disabled = true;
+  console.error(error);
+});
+</script></body></html>

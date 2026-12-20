@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07182f">
+<title>Guia de Utilização | Pelada Online</title>
+<style>
+:root{color-scheme:dark;--bg:#071321;--panel:#102139;--line:#29415f;--text:#f4f7fb;--muted:#b4c3d5;--gold:#ffd15b;--green:#55e49b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#183353,#071321 55%);color:var(--text);font:16px/1.65 system-ui,Arial,sans-serif}main{max-width:900px;margin:auto;padding:28px 18px 60px}.hero,.panel{background:rgba(12,29,49,.94);border:1px solid var(--line);border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 12px 28px #0004}.hero{text-align:center;border-color:#8d6c27}.kicker{color:var(--gold);font-weight:900;letter-spacing:2px;font-size:12px}h1{font-size:clamp(28px,6vw,44px);line-height:1.1;margin:8px 0}h2{color:var(--gold);font-size:21px;margin:0 0 12px}h3{margin:15px 0 6px;color:#dceaff}p{margin:8px 0}ul,ol{padding-left:23px;margin:8px 0}li{margin:6px 0}.muted{color:var(--muted)}a{color:#9bd8ff}.schedule{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.time{border:1px solid var(--line);background:#0a192b;border-radius:13px;padding:14px;text-align:center}.time strong{display:block;color:var(--green);font-size:23px}.time span{display:block;color:var(--muted);font-size:13px}.notice{border-left:4px solid var(--gold);padding:10px 13px;background:#332a18;border-radius:8px}.pill{display:inline-block;border:1px solid #3b805f;color:#9cf1c2;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:800}.links{display:flex;flex-wrap:wrap;gap:12px}.links a{display:inline-block;padding:10px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:#0a192b;font-weight:800}.toplink{display:inline-block;margin-top:14px;color:var(--gold);font-weight:800;text-decoration:none}@media(max-width:620px){.schedule{grid-template-columns:1fr}.hero,.panel{padding:17px}}
+
+.level-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;margin:14px 0}
+.level-sample{display:flex;align-items:center;justify-content:center;min-height:42px;border:2px solid var(--edge);border-radius:10px;background:var(--badge);color:var(--ink);font-weight:900;font-size:13px;text-align:center;box-shadow:0 0 8px var(--glow);padding:6px}
+.lv-white{--badge:#f5f7fa;--ink:#111827;--edge:#fff;--glow:rgba(255,255,255,.45)}
+.lv-gray{--badge:#737b86;--ink:#bfc5ce;--edge:#c5cbd4;--glow:rgba(190,198,210,.35)}
+.lv-blue{--badge:#075db5;--ink:#45a6ff;--edge:#45a6ff;--glow:rgba(40,145,255,.5)}
+.lv-yellow{--badge:#d5a900;--ink:#ffe45c;--edge:#ffe45c;--glow:rgba(255,220,55,.45)}
+.lv-orange{--badge:#b84d08;--ink:#ff9b43;--edge:#ff9b43;--glow:rgba(255,125,40,.45)}
+.lv-green{--badge:#087b3c;--ink:#5be28a;--edge:#5be28a;--glow:rgba(45,220,115,.45)}
+.lv-purple{--badge:#6324a5;--ink:#c58aff;--edge:#c58aff;--glow:rgba(175,100,255,.5)}
+.lv-brown{--badge:#55321f;--ink:#d2a078;--edge:#cd7f32;--glow:rgba(205,127,50,.45)}
+.lv-black{--badge:#090b10;--ink:#f2f4f7;--edge:#c0c0c0;--glow:rgba(0,0,0,.35)}
+.lv-red{--badge:#b51220;--ink:#fff;--edge:#b51220;--glow:rgba(181,18,32,.45)}
+.lv-rainbow{--badge:linear-gradient(110deg,#ef3340,#ff9f1c,#ffe45c,#35c46a,#168bff,#8b4de8);--ink:#fff;--edge:#ffd700;--glow:rgba(255,215,0,.98)}
+.lv-bronze{--edge:#cd7f32;--glow:rgba(205,127,50,.98);animation:edgePulse 1.2s infinite alternate}
+.lv-silver{--edge:#c0c0c0;--glow:rgba(220,225,235,.98);animation:edgePulse 1.2s infinite alternate}
+.lv-gold{--edge:#ffd700;--glow:rgba(255,215,0,.98);animation:edgePulse 1.2s infinite alternate}
+.lv-stripe{background-image:linear-gradient(90deg,transparent 0 18%,var(--stripe) 18% 20%,transparent 20% 38%,var(--stripe) 38% 40%,transparent 40% 58%,var(--stripe) 58% 60%,transparent 60% 78%,var(--stripe) 78% 80%,transparent 80%)}
+.lv-100{background:transparent;color:#eaf2ff;border-color:#c0cce0;box-shadow:0 0 12px rgba(220,230,245,.95);font-size:20px}
+@keyframes edgePulse{from{box-shadow:0 0 3px var(--glow);border-width:2px}to{box-shadow:0 0 15px var(--glow),0 0 22px var(--glow);border-width:3px}}
+@media(prefers-reduced-motion:reduce){.lv-bronze,.lv-silver,.lv-gold{animation:none}}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.legend span{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+
+</style>
+</head>
+<body><main>
+<header class="hero">
+<div class="kicker">MANUAL OFICIAL DE UTILIZAÇÃO</div>
+<h1>PELADA ONLINE</h1>
+<p class="muted">Orientações para participantes, ZAP e administradores.</p>
+<a class="toplink" href="/">← Voltar ao Site Pelada</a>
+</header>
+
+<section class="panel">
+<h2>1. Acesse os ambientes</h2>
+<p><strong>Site público:</strong> utilizado para consultar a lista e acompanhar a fila quando autorizado.</p>
+<p><strong>Painel de gerenciamento:</strong> utilizado pelos administradores para analisar cadastros e administrar as funções liberadas.</p>
+<div class="links">
+<a href="/">Site público</a>
+<a href="https://gerencia-administracao-pelada-onlin.vercel.app/" target="_blank" rel="noopener noreferrer">Painel de gerenciamento</a>
+</div>
+</section>
+
+<section class="panel">
+<h2>2. Aprovação de cadastros</h2>
+<ol>
+<li>O ADM abre o painel de gerenciamento e consulta as solicitações pendentes.</li>
+<li>Confere o nome e a categoria solicitada.</li>
+<li>Aprova ou rejeita a solicitação conforme as regras do grupo.</li>
+<li>Após a aprovação, o participante autorizado poderá selecionar seu nome e utilizar as funções correspondentes.</li>
+</ol>
+<p class="muted">Não compartilhe códigos, credenciais ou acesso administrativo com outras pessoas.</p>
+</section>
+
+<section class="panel">
+<h2>3. Entrar na fila</h2>
+<ul>
+<li>Selecione seu nome registrado e aprovado na categoria correspondente.</li>
+<li>Escolha sua posição: jogador de linha ou goleiro.</li>
+<li>Toque em <strong>Entrar na Fila</strong>.</li>
+<li>Confira seu nome na lista atual.</li>
+<li>Convidados devem informar nome e sobrenome completos, conforme as permissões disponíveis.</li>
+</ul>
+<p>O limite normal da fila é de 25 participantes. Restrições e permissões adicionais são controladas pelo sistema e pelos administradores.</p>
+</section>
+
+<section class="panel">
+<h2>4. Ordem da fila e goleiros</h2>
+<ul>
+<li>A ordem de chegada deve ser respeitada.</li>
+<li>Os jogadores de linha aparecem primeiro.</li>
+<li>Os goleiros ficam agrupados no final da fila, depois dos jogadores de linha.</li>
+<li>A ordem deve permanecer consistente nos painéis sincronizados.</li>
+<li>Se a posição estiver incorreta, atualize a lista e comunique o ADM responsável pelo painel.</li>
+</ul>
+</section>
+
+<section class="panel">
+<h2>5. Calendário semanal da lista</h2>
+<div class="schedule">
+<div class="time"><strong>Domingo · 09:00</strong><span>Encerramento das inscrições e reinicialização da lista; retirada dos nomes da fila anterior.</span></div>
+<div class="time"><strong>Segunda · 12:00</strong><span>Abertura da lista para novos participantes.</span></div>
+<div class="time"><strong>Durante a semana</strong><span>Prazo máximo para entrar na lista: sábado às 21:00.</span></div>
+</div>
+<p class="notice">Os horários seguem o horário local de Natal/RN (America/Fortaleza). A lista é reiniciada aos domingos às 09:00 e permanece fechada até segunda-feira às 12:00.</p>
+</section>
+
+<section class="panel">
+<h2>6. Remoção de nomes</h2>
+<ul>
+<li>As remoções devem respeitar as permissões do perfil e as regras administrativas do sistema.</li>
+<li>Um ZAP não pode remover um ADM nem alterar permissões administrativas.</li>
+<li>Não é obrigatório encaminhar pedidos de remoção ao ADM Lins Fischer.</li>
+<li>Em caso de erro ou remoção indevida, procure um administrador disponível para verificar o ocorrido.</li>
+</ul>
+</section>
+
+<section class="panel">
+<h2>7. Tabela de cores e níveis</h2>
+<h3>Níveis 1 a 100</h3>
+
+<div class="level-grid" aria-label="Representação visual dos níveis de 1 a 100">
+<div class="level-sample lv-white">Nível 1</div>
+<div class="level-sample lv-white">Nível 2</div>
+<div class="level-sample lv-white">Nível 3</div>
+<div class="level-sample lv-white">Nível 4</div>
+<div class="level-sample lv-white">Nível 5</div>
+<div class="level-sample lv-white" style="background-image:linear-gradient(90deg,#f5f7fa 0%,#f5f7fa 48.25%,#111827 49.25%,#111827 51.75%,#f5f7fa 100%)">Nível 6</div>
+<div class="level-sample lv-white" style="background-image:linear-gradient(90deg,#f5f7fa 0%,#f5f7fa 31.58%,#111827 32.58%,#111827 35.08%,#f5f7fa 64.92%,#111827 65.92%,#111827 68.42%,#f5f7fa 100%)">Nível 7</div>
+<div class="level-sample lv-white" style="background-image:linear-gradient(90deg,#f5f7fa 0%,#f5f7fa 23.25%,#111827 24.25%,#111827 26.75%,#f5f7fa 48.25%,#111827 49.25%,#111827 51.75%,#f5f7fa 73.25%,#111827 74.25%,#111827 76.75%,#f5f7fa 100%)">Nível 8</div>
+<div class="level-sample lv-white" style="background-image:linear-gradient(90deg,#f5f7fa 0%,#f5f7fa 18.25%,#111827 19.25%,#111827 21.75%,#f5f7fa 38.25%,#111827 39.25%,#111827 41.75%,#f5f7fa 58.25%,#111827 59.25%,#111827 61.75%,#f5f7fa 78.25%,#111827 79.25%,#111827 81.75%,#f5f7fa 100%)">Nível 9</div>
+<div class="level-sample lv-gray">Nível 10</div>
+<div class="level-sample lv-gray">Nível 11</div>
+<div class="level-sample lv-gray">Nível 12</div>
+<div class="level-sample lv-gray">Nível 13</div>
+<div class="level-sample lv-gray">Nível 14</div>
+<div class="level-sample lv-gray">Nível 15</div>
+<div class="level-sample lv-gray" style="background-image:linear-gradient(90deg,#737b86 0%,#737b86 48.25%,#ffffff 49.25%,#ffffff 51.75%,#737b86 100%)">Nível 16</div>
+<div class="level-sample lv-gray" style="background-image:linear-gradient(90deg,#737b86 0%,#737b86 31.58%,#ffffff 32.58%,#ffffff 35.08%,#737b86 64.92%,#ffffff 65.92%,#ffffff 68.42%,#737b86 100%)">Nível 17</div>
+<div class="level-sample lv-gray" style="background-image:linear-gradient(90deg,#737b86 0%,#737b86 23.25%,#ffffff 24.25%,#ffffff 26.75%,#737b86 48.25%,#ffffff 49.25%,#ffffff 51.75%,#737b86 73.25%,#ffffff 74.25%,#ffffff 76.75%,#737b86 100%)">Nível 18</div>
+<div class="level-sample lv-gray" style="background-image:linear-gradient(90deg,#737b86 0%,#737b86 18.25%,#ffffff 19.25%,#ffffff 21.75%,#737b86 38.25%,#ffffff 39.25%,#ffffff 41.75%,#737b86 58.25%,#ffffff 59.25%,#ffffff 61.75%,#737b86 78.25%,#ffffff 79.25%,#ffffff 81.75%,#737b86 100%)">Nível 19</div>
+<div class="level-sample lv-blue">Nível 20</div>
+<div class="level-sample lv-blue">Nível 21</div>
+<div class="level-sample lv-blue">Nível 22</div>
+<div class="level-sample lv-blue">Nível 23</div>
+<div class="level-sample lv-blue">Nível 24</div>
+<div class="level-sample lv-blue">Nível 25</div>
+<div class="level-sample lv-blue" style="background-image:linear-gradient(90deg,#075db5 0%,#075db5 48.25%,#ffffff 49.25%,#ffffff 51.75%,#075db5 100%)">Nível 26</div>
+<div class="level-sample lv-blue" style="background-image:linear-gradient(90deg,#075db5 0%,#075db5 31.58%,#ffffff 32.58%,#ffffff 35.08%,#075db5 64.92%,#ffffff 65.92%,#ffffff 68.42%,#075db5 100%)">Nível 27</div>
+<div class="level-sample lv-blue" style="background-image:linear-gradient(90deg,#075db5 0%,#075db5 23.25%,#ffffff 24.25%,#ffffff 26.75%,#075db5 48.25%,#ffffff 49.25%,#ffffff 51.75%,#075db5 73.25%,#ffffff 74.25%,#ffffff 76.75%,#075db5 100%)">Nível 28</div>
+<div class="level-sample lv-blue" style="background-image:linear-gradient(90deg,#075db5 0%,#075db5 18.25%,#ffffff 19.25%,#ffffff 21.75%,#075db5 38.25%,#ffffff 39.25%,#ffffff 41.75%,#075db5 58.25%,#ffffff 59.25%,#ffffff 61.75%,#075db5 78.25%,#ffffff 79.25%,#ffffff 81.75%,#075db5 100%)">Nível 29</div>
+<div class="level-sample lv-yellow">Nível 30</div>
+<div class="level-sample lv-yellow">Nível 31</div>
+<div class="level-sample lv-yellow">Nível 32</div>
+<div class="level-sample lv-yellow">Nível 33</div>
+<div class="level-sample lv-yellow">Nível 34</div>
+<div class="level-sample lv-yellow">Nível 35</div>
+<div class="level-sample lv-yellow" style="background-image:linear-gradient(90deg,#d5a900 0%,#d5a900 48.25%,#111827 49.25%,#111827 51.75%,#d5a900 100%)">Nível 36</div>
+<div class="level-sample lv-yellow" style="background-image:linear-gradient(90deg,#d5a900 0%,#d5a900 31.58%,#111827 32.58%,#111827 35.08%,#d5a900 64.92%,#111827 65.92%,#111827 68.42%,#d5a900 100%)">Nível 37</div>
+<div class="level-sample lv-yellow" style="background-image:linear-gradient(90deg,#d5a900 0%,#d5a900 23.25%,#111827 24.25%,#111827 26.75%,#d5a900 48.25%,#111827 49.25%,#111827 51.75%,#d5a900 73.25%,#111827 74.25%,#111827 76.75%,#d5a900 100%)">Nível 38</div>
+<div class="level-sample lv-yellow" style="background-image:linear-gradient(90deg,#d5a900 0%,#d5a900 18.25%,#111827 19.25%,#111827 21.75%,#d5a900 38.25%,#111827 39.25%,#111827 41.75%,#d5a900 58.25%,#111827 59.25%,#111827 61.75%,#d5a900 78.25%,#111827 79.25%,#111827 81.75%,#d5a900 100%)">Nível 39</div>
+<div class="level-sample lv-orange">Nível 40</div>
+<div class="level-sample lv-orange">Nível 41</div>
+<div class="level-sample lv-orange">Nível 42</div>
+<div class="level-sample lv-orange">Nível 43</div>
+<div class="level-sample lv-orange">Nível 44</div>
+<div class="level-sample lv-orange">Nível 45</div>
+<div class="level-sample lv-orange" style="background-image:linear-gradient(90deg,#b84d08 0%,#b84d08 48.25%,#111827 49.25%,#111827 51.75%,#b84d08 100%)">Nível 46</div>
+<div class="level-sample lv-orange" style="background-image:linear-gradient(90deg,#b84d08 0%,#b84d08 31.58%,#111827 32.58%,#111827 35.08%,#b84d08 64.92%,#111827 65.92%,#111827 68.42%,#b84d08 100%)">Nível 47</div>
+<div class="level-sample lv-orange" style="background-image:linear-gradient(90deg,#b84d08 0%,#b84d08 23.25%,#111827 24.25%,#111827 26.75%,#b84d08 48.25%,#111827 49.25%,#111827 51.75%,#b84d08 73.25%,#111827 74.25%,#111827 76.75%,#b84d08 100%)">Nível 48</div>
+<div class="level-sample lv-orange" style="background-image:linear-gradient(90deg,#b84d08 0%,#b84d08 18.25%,#111827 19.25%,#111827 21.75%,#b84d08 38.25%,#111827 39.25%,#111827 41.75%,#b84d08 58.25%,#111827 59.25%,#111827 61.75%,#b84d08 78.25%,#111827 79.25%,#111827 81.75%,#b84d08 100%)">Nível 49</div>
+<div class="level-sample lv-green">Nível 50</div>
+<div class="level-sample lv-green">Nível 51</div>
+<div class="level-sample lv-green">Nível 52</div>
+<div class="level-sample lv-green">Nível 53</div>
+<div class="level-sample lv-green">Nível 54</div>
+<div class="level-sample lv-green">Nível 55</div>
+<div class="level-sample lv-green lv-bronze">Nível 56</div>
+<div class="level-sample lv-green lv-bronze">Nível 57</div>
+<div class="level-sample lv-green lv-bronze">Nível 58</div>
+<div class="level-sample lv-green lv-bronze">Nível 59</div>
+<div class="level-sample lv-purple">Nível 60</div>
+<div class="level-sample lv-purple">Nível 61</div>
+<div class="level-sample lv-purple">Nível 62</div>
+<div class="level-sample lv-purple">Nível 63</div>
+<div class="level-sample lv-purple">Nível 64</div>
+<div class="level-sample lv-purple">Nível 65</div>
+<div class="level-sample lv-purple lv-bronze">Nível 66</div>
+<div class="level-sample lv-purple lv-bronze">Nível 67</div>
+<div class="level-sample lv-purple lv-bronze">Nível 68</div>
+<div class="level-sample lv-purple lv-bronze">Nível 69</div>
+<div class="level-sample lv-brown">Nível 70</div>
+<div class="level-sample lv-brown">Nível 71</div>
+<div class="level-sample lv-brown">Nível 72</div>
+<div class="level-sample lv-brown">Nível 73</div>
+<div class="level-sample lv-brown">Nível 74</div>
+<div class="level-sample lv-brown">Nível 75</div>
+<div class="level-sample lv-brown lv-silver">Nível 76</div>
+<div class="level-sample lv-brown lv-silver">Nível 77</div>
+<div class="level-sample lv-brown lv-silver">Nível 78</div>
+<div class="level-sample lv-brown lv-silver">Nível 79</div>
+<div class="level-sample lv-black">Nível 80</div>
+<div class="level-sample lv-black">Nível 81</div>
+<div class="level-sample lv-black">Nível 82</div>
+<div class="level-sample lv-black">Nível 83</div>
+<div class="level-sample lv-black">Nível 84</div>
+<div class="level-sample lv-black">Nível 85</div>
+<div class="level-sample lv-black lv-silver">Nível 86</div>
+<div class="level-sample lv-black lv-silver">Nível 87</div>
+<div class="level-sample lv-black lv-silver">Nível 88</div>
+<div class="level-sample lv-black lv-silver">Nível 89</div>
+<div class="level-sample lv-red">Nível 90</div>
+<div class="level-sample lv-red">Nível 91</div>
+<div class="level-sample lv-red">Nível 92</div>
+<div class="level-sample lv-red">Nível 93</div>
+<div class="level-sample lv-red">Nível 94</div>
+<div class="level-sample lv-red">Nível 95</div>
+<div class="level-sample lv-rainbow lv-gold">Nível 96</div>
+<div class="level-sample lv-rainbow lv-gold">Nível 97</div>
+<div class="level-sample lv-rainbow lv-gold">Nível 98</div>
+<div class="level-sample lv-rainbow lv-gold">Nível 99</div>
+<div class="level-sample lv-100" title="Nível 100 — coroa prateada">♛ 100</div>
+</div>
+
+</section>
+
+<section class="panel">
+<h2>8. Utilização pelo celular</h2>
+<ol>
+<li>Abra o Site Pelada no Chrome.</li>
+<li>Toque no menu de três pontos do navegador.</li>
+<li>Escolha <strong>Adicionar à tela inicial</strong> ou <strong>Instalar aplicativo</strong>, se a opção aparecer.</li>
+<li>Confirme para criar o atalho.</li>
+</ol>
+<p>O atalho facilita o acesso, mas é necessário manter conexão com a internet para consultar e atualizar os dados online.</p>
+</section>
+
+<section class="panel">
+<h2>9. Problemas comuns</h2>
+<ul>
+<li><strong>Meu nome não aparece:</strong> confira se o cadastro foi enviado e aprovado.</li>
+<li><strong>Não consigo entrar na fila:</strong> confira sua categoria, aprovação e se a lista está aberta.</li>
+<li><strong>A fila não atualiza:</strong> use o botão Atualizar lista e verifique a conexão.</li>
+<li><strong>A ordem está diferente:</strong> atualize o painel; se persistir, comunique um ADM.</li>
+<li><strong>Não consigo acessar o painel:</strong> confirme se possui autorização administrativa.</li>
+</ul>
+</section>
+
+<section class="panel">
+<h2>10. Regras de boa utilização</h2>
+<ol>
+<li>Utilize seu próprio nome e não se passe por outro participante.</li>
+<li>Respeite a ordem da fila e os horários definidos.</li>
+<li>Não compartilhe o acesso administrativo.</li>
+<li>Não tente alterar cadastros ou permissões sem autorização.</li>
+<li>Avise os administradores quando encontrar falhas ou informações incorretas.</li>
+</ol>
+</section>
+
+<footer class="hero">
+<div class="kicker">PELA AMIZADE, RESPEITO E FUTEBOL</div>
+<h2 style="margin-top:8px">Pelada Online</h2>
+<p class="muted">Guia de utilização — versão atualizada em 15/12/2026.</p>
+<a class="toplink" href="/">Voltar ao Site Pelada ↑</a>
+</footer>
+</main></body></html>

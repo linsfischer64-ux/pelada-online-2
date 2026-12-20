@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#092c62"/><stop offset=".58" stop-color="#07182f"/><stop offset="1" stop-color="#07120d"/></linearGradient>
+ <linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#aebdce"/></linearGradient>
+ <clipPath id="round"><rect width="512" height="512" rx="104"/></clipPath>
+</defs>
+<g clip-path="url(#round)">
+ <rect width="512" height="512" fill="url(#bg)"/>
+ <path d="M0 360 Q256 290 512 360 V512 H0Z" fill="#0a522b"/>
+ <path d="M0 400 Q256 350 512 400" fill="none" stroke="#53e68b" stroke-width="8" opacity=".7"/>
+ <g fill="#dff6ff" opacity=".9"><circle cx="65" cy="95" r="8"/><circle cx="90" cy="65" r="5"/><circle cx="445" cy="95" r="8"/><circle cx="420" cy="65" r="5"/></g>
+ <path d="M256 50 L286 88 L332 68 L342 118 L393 120 L373 165 L412 199 L360 220 L352 385 L256 455 L160 385 L152 220 L100 199 L139 165 L119 120 L170 118 L180 68 L226 88Z" fill="#05090f" stroke="#eaf4ff" stroke-width="12" stroke-linejoin="round"/>
+ <circle cx="256" cy="237" r="105" fill="#f4f7fb" stroke="#101b2a" stroke-width="13"/>
+ <path d="M256 167 284 187 274 222 238 222 228 187Z M181 218 216 227 221 266 189 286 161 263Z M331 218 351 263 323 286 291 266 296 227Z M224 300 256 279 288 300 278 338 234 338Z" fill="#101a27"/>
+ <path d="M256 132V167 M161 263l28 23 M351 263l-28 23 M234 338l-13 4 M278 338l13 4" stroke="#101a27" stroke-width="8"/>
+ <path d="M90 350 H422 L392 421 H120Z" fill="#03070d" stroke="#eaf4ff" stroke-width="8"/>
+ <text x="256" y="397" text-anchor="middle" font-family="Arial,sans-serif" font-size="49" font-weight="900" letter-spacing="2" fill="url(#silver)">PELADA</text>
+ <text x="256" y="447" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="900" letter-spacing="6" fill="#39ef37">ONLINE 2027</text>
+</g></svg>

@@ -1,0 +1,2111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pelada Online 2027 | Lista automática</title>
+<meta name="theme-color" content="#07182f">
+<link rel="preconnect" href="https://hsrzvjwygzoleylunihi.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="manifest" href="/manifest.webmanifest">
+<script>
+/* Carrega a biblioteca UMD do Supabase com alternativas e timeout. */
+window.supabaseReady = new Promise((resolve, reject) => {
+  if (window.supabase?.createClient) return resolve();
+  const sources = [
+    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js",
+    "https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"
+  ];
+  let index = 0;
+  let finished = false;
+  const timeout = setTimeout(() => {
+    if (!finished) {
+      finished = true;
+      reject(new Error("Tempo esgotado ao carregar a biblioteca do Supabase. Abra o arquivo no Google Chrome com internet ativa."));
+    }
+  }, 15000);
+  const tryNext = () => {
+    if (window.supabase?.createClient) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timeout);
+      resolve();
+      return;
+    }
+    if (index >= sources.length) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timeout);
+      reject(new Error("Não foi possível carregar a biblioteca do Supabase. Verifique a internet ou abra o HTML no Google Chrome."));
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = sources[index++];
+    script.async = true;
+    script.onload = () => window.supabase?.createClient ? tryNext() : tryNext();
+    script.onerror = tryNext;
+    document.head.appendChild(script);
+  };
+  tryNext();
+});
+</script>
+
+<style>
+:root{--bg:#08111f;--panel:#111f32;--line:#263850;--muted:#9db0c8;--white:#f4f7fb;--green:#39d98a;--red:#ff7070;--gold:#ffc857}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(90deg,rgba(3,9,18,.52),rgba(3,9,18,.68)),linear-gradient(180deg,#0b1b31,#06101e) center center/cover fixed no-repeat;color:var(--white);font:15px system-ui,Arial,sans-serif;min-height:100vh}
+main{max-width:900px;margin:auto;padding:24px 16px 50px}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:14px;background:var(--green);color:#062015;display:grid;place-items:center;font-size:25px;font-weight:900}
+h1{font-size:24px;margin:0}.sub{color:var(--muted);font-size:13px}.clock{text-align:right;color:var(--green);font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.card,.panel{background:rgba(7,16,29,.88);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:17px}.metric{font-size:26px;font-weight:800}.muted{color:var(--muted);font-size:13px}
+.panel{margin:14px 0}.panel h2{font-size:17px;margin:0 0 14px}.form{display:grid;grid-template-columns:1fr 180px auto;gap:10px}.adm-check-form{display:grid;grid-template-columns:1fr 180px auto;gap:10px}.adm-name-wrap{position:relative;min-width:0}.adm-name-wrap input{width:100%;padding-right:42px}.adm-code-wrap{position:relative;grid-column:1/-1;min-width:0}.adm-code-wrap input{width:100%;padding-right:48px}.adm-code-status{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:25px;line-height:1;font-weight:900;display:none;pointer-events:none}.adm-code-status.valid{display:block;color:#35d07f;text-shadow:0 0 10px rgba(53,208,127,.45)}.adm-code-status.invalid{display:block;color:#ff4d5e;text-shadow:0 0 10px rgba(255,77,94,.4)}.adm-code-status.checking{display:block;color:#ffd34a;font-size:17px}.adm-name-valid{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#35d07f;font-size:22px;font-weight:900;display:none;pointer-events:none}.adm-name-valid.show{display:block}.adm-name-invalid{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#ff4d5e;font-size:22px;font-weight:900;display:none;pointer-events:none}.adm-name-invalid.show{display:block}.adm-result{min-height:22px;margin-top:10px;font-weight:700}.adm-result.success{color:var(--gold)}.adm-result.error{color:#ffaaaa}
+.player-register-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.player-register-row button{background:#1a2c43;color:#e8f1fc;border-color:#36506e}.player-register-result{font-size:13px;font-weight:700;color:#8af0ba}.player-register-result.error{color:#ffaaaa}
+input,select,button{font:inherit;border-radius:10px;padding:12px;border:1px solid var(--line)}input,select{background:#0a1727;color:white;min-width:0}button{cursor:pointer;font-weight:700;background:var(--green);border-color:var(--green);color:#062015}button:disabled{opacity:.45;cursor:not-allowed}
+.notice{padding:12px 14px;border-radius:12px;margin:12px 0;font-weight:650}.warn{background:#392b12;color:#ffda83;border:1px solid #72551d}.good{background:#103526;color:#8af0ba;border:1px solid #246344}.closed{background:#3b2027;color:#ffaaaa;border:1px solid #713843}
+.countdown-panel{margin:0 0 18px;padding:18px;text-align:center;border:1px solid rgba(255,200,87,.4);background:linear-gradient(145deg,rgba(8,24,43,.95),rgba(5,14,27,.94))}.countdown-headline{font-size:clamp(20px,4vw,28px);font-weight:1000;letter-spacing:.5px;color:#8af0ba;text-shadow:0 0 16px rgba(57,217,138,.18)}.countdown-label{margin-top:10px;color:#d8e4f2;font-size:12px;font-weight:900;letter-spacing:1px}.countdown-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}.countdown-grid>div{padding:11px 4px;border-radius:12px;background:rgba(3,12,24,.82);border:1px solid rgba(132,165,204,.28)}.countdown-grid strong{display:block;font-size:clamp(23px,5vw,34px);font-variant-numeric:tabular-nums;color:#ffd34a}.countdown-grid span{display:block;margin-top:3px;font-size:10px;letter-spacing:.8px;color:#aebfd2;font-weight:900}.countdown-foot{margin-top:11px;color:#b9c8da;font-size:12px}
+
+.list{display:flex;flex-direction:column;gap:8px}.person{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#0b192a}.left{display:flex;align-items:center;gap:12px;min-width:0}.num{width:30px;height:30px;border-radius:9px;background:#1b3049;display:grid;place-items:center;color:#c4d5e8;font-weight:800}.name{font-weight:700;overflow-wrap:anywhere}.name.zap-name{color:#39e879;text-shadow:0 0 8px rgba(57,232,121,.35)}.name.guest-name{color:#fff;text-shadow:0 0 8px rgba(255,255,255,.3)}
+.name.adm-name{background:linear-gradient(110deg,#7b8794 0%,#f8fbff 16%,#aeb8c5 30%,#ffffff 43%,#7d8794 58%,#f4f7fb 72%,#9da8b5 88%,#ffffff 100%);background-size:220% 100%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:0 0 9px rgba(225,235,248,.22);animation:admChromeShine 3.2s linear infinite}
+ .person .name,.person .name.adm-name{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;text-shadow:0 0 7px rgba(255,255,255,.22)!important;animation:none!important}.adm-tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.5px;padding:4px 8px;border-radius:99px;background:rgba(255,200,87,.14);border:1px solid rgba(255,200,87,.65);color:var(--gold);margin-left:7px}.tag{font-size:11px;padding:4px 8px;border-radius:99px;background:#164b3a;color:#9bf2c6;margin-left:7px}.remove{background:#39212a;border-color:#6b3543;color:#ffb1b1;padding:8px 10px;font-size:12px}logitem{padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px}.logitem:last-child{border-bottom:0}.empty{text-align:center;padding:28px;color:var(--muted)}.actions{display:flex;gap:10px;flex-wrap:wrap}.secondary{background:#1a2c43;color:#e8f1fc;border-color:#36506e}.foot{color:var(--muted);font-size:12px;text-align:center;margin-top:22px}
+@media(max-width:650px){body{background-attachment:scroll}.cards{grid-template-columns:repeat(3,1fr)}.card{padding:12px}.metric{font-size:22px}.form{grid-template-columns:1fr}.clock{text-align:left}}
+
+/* Visual moderno: brilho suave, profundidade e microinterações */
+:root{--gold-glow:rgba(255,200,87,.22);--green-glow:rgba(57,217,138,.18)}
+main{animation:pageEnter .65s ease both}
+.logo{background:linear-gradient(145deg,#73f0b2,#22b875);box-shadow:0 0 0 5px rgba(57,217,138,.09),0 8px 24px rgba(57,217,138,.2);transition:transform .25s,box-shadow .25s}
+.logo:hover{transform:rotate(-7deg) scale(1.06);box-shadow:0 0 0 7px rgba(57,217,138,.12),0 10px 28px rgba(57,217,138,.28)}
+h1{letter-spacing:.7px;text-shadow:0 3px 18px rgba(0,0,0,.35)}
+.clock{padding:10px 14px;border:1px solid rgba(57,217,138,.2);border-radius:14px;background:rgba(7,22,34,.58);box-shadow:inset 0 1px rgba(255,255,255,.04)}
+.cards{gap:14px}
+.card,.panel{background:linear-gradient(145deg,rgba(17,31,50,.94),rgba(7,16,29,.92));border-color:rgba(132,165,204,.2);box-shadow:0 12px 32px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.035);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.card:hover,.panel:hover{border-color:rgba(57,217,138,.35);box-shadow:0 16px 38px rgba(0,0,0,.28),0 0 24px rgba(57,217,138,.055),inset 0 1px rgba(255,255,255,.05)}
+.card:hover{transform:translateY(-3px)}
+.metric{background:linear-gradient(90deg,#f5f8ff,#a8f2ce);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 4px 20px rgba(57,217,138,.08)}
+.panel h2{display:flex;align-items:center;gap:8px;letter-spacing:.2px}
+input,select{border-color:rgba(132,165,204,.26);box-shadow:inset 0 1px 4px rgba(0,0,0,.22);transition:border-color .2s,box-shadow .2s,background .2s}
+input:focus,select:focus{outline:none;border-color:var(--green);background:#0c1c2e;box-shadow:0 0 0 3px var(--green-glow),0 0 18px rgba(57,217,138,.08)}
+button{background:linear-gradient(135deg,#5be5a0,#25bd78);box-shadow:0 6px 18px rgba(37,189,120,.16);transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.07);box-shadow:0 9px 24px rgba(37,189,120,.24)}
+button:active:not(:disabled){transform:translateY(0) scale(.985)}
+button.secondary{background:linear-gradient(135deg,#243c59,#172a42);box-shadow:0 5px 16px rgba(0,0,0,.18)}
+button.secondary:hover:not(:disabled){box-shadow:0 8px 22px rgba(0,0,0,.28);border-color:#6384a9}
+.notice{box-shadow:0 7px 20px rgba(0,0,0,.12)}
+.notice.warn{background:linear-gradient(120deg,rgba(57,43,18,.94),rgba(40,31,18,.92));border-color:rgba(255,200,87,.35)}
+.person{background:linear-gradient(110deg,rgba(13,29,48,.98),rgba(8,22,37,.96));border-color:rgba(132,165,204,.18);box-shadow:0 5px 14px rgba(0,0,0,.12);transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.person:hover{transform:translateX(3px);border-color:rgba(57,217,138,.34);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.person:has(.adm-tag){border-color:rgba(255,200,87,.32);box-shadow:inset 3px 0 0 rgba(255,200,87,.72),0 5px 16px rgba(0,0,0,.14)}
+.adm-tag{box-shadow:0 0 14px var(--gold-glow);background:linear-gradient(135deg,rgba(255,200,87,.2),rgba(255,200,87,.08))}
+.num{box-shadow:inset 0 1px rgba(255,255,255,.06)}
+.adm-name-valid.show{filter:drop-shadow(0 0 7px rgba(53,208,127,.55));animation:popIn .2s ease}
+.adm-name-invalid.show{filter:drop-shadow(0 0 7px rgba(255,77,94,.42));animation:popIn .2s ease}
+.foot{opacity:.82}
+
+/* Identificação dos jogadores comuns: três primeiras letras em cor exclusiva na fila. */
+.player-initials{display:inline-block;margin-left:8px;font-size:12px;font-weight:1000;letter-spacing:1.1px;line-height:1.35;vertical-align:middle;text-transform:uppercase;text-shadow:0 0 8px currentColor,0 1px 3px rgba(0,0,0,.85);filter:saturate(1.2)}
+@keyframes pageEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{from{opacity:0;transform:translateY(-50%) scale(.7)}to{opacity:1;transform:translateY(-50%) scale(1)}}
+@media(max-width:650px){.card:hover,.panel:hover{transform:none}.person:hover{transform:none}.clock{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.name.adm-name{animation:none!important}}
+
+/* Layout inspirado no painel de referência: jogador azul, ADM dourado */
+body{background-image:linear-gradient(180deg,rgba(2,8,20,.38),rgba(2,8,18,.72)),url('/fundo_pelada_4k.jpg');background-position:center top;background-size:cover;background-attachment:fixed}
+.site-shell{max-width:1180px;padding-top:28px}
+.hero-head{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:22px;margin-bottom:20px;min-height:160px}
+.brand-lockup{display:flex;align-items:center;gap:16px}.brand-mark{width:104px;height:104px;display:grid;place-items:center;flex:0 0 auto;background:transparent;border:0;box-shadow:0 0 28px rgba(255,193,50,.2);border-radius:22px}.brand-mark img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(0,0,0,.55))}
+.brand-kicker{font-size:11px;letter-spacing:2px;color:#f4c84f;font-weight:900}.hero-head h1{font-size:clamp(30px,4vw,48px);font-weight:1000;line-height:.98;color:#fff;text-shadow:0 3px 0 #172235,0 7px 18px #000;margin:5px 0}.hero-head h1 span{color:#ffc629}.hero-slogan{font-size:clamp(22px,3vw,38px);font-style:italic;font-weight:800;text-align:center;color:white;text-shadow:0 3px 12px #000;transform:rotate(-3deg)}.hero-slogan strong{color:#ffd02e;font-size:1.16em}.clock{min-width:190px;text-align:center;color:#ffcf32;border:1px solid rgba(255,202,54,.65);background:rgba(3,10,22,.82);box-shadow:0 0 22px rgba(255,194,39,.18);border-radius:14px}
+.announcement{background:rgba(8,17,31,.82);border-color:rgba(255,198,64,.55);backdrop-filter:blur(8px)}.status-banner{text-align:center;background:rgba(3,17,30,.84);border:1px solid rgba(74,171,255,.5)}
+.entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch;margin:22px 0}.entry-grid .panel{margin:0;min-width:0;padding:22px;background:linear-gradient(145deg,rgba(3,16,33,.94),rgba(4,9,21,.91));backdrop-filter:blur(9px);border-radius:22px;min-height:250px}.player-panel{border:2px solid #12aaff;box-shadow:0 0 0 1px rgba(18,170,255,.25),0 0 28px rgba(0,157,255,.24),inset 0 0 22px rgba(0,150,255,.08)}.adm-panel{border:2px solid #f5c12d;box-shadow:0 0 0 1px rgba(255,199,42,.24),0 0 28px rgba(255,190,20,.22),inset 0 0 22px rgba(255,190,20,.07)}
+.entry-grid .panel h2{font-size:clamp(16px,1.8vw,22px);font-weight:950;justify-content:center;text-align:center;margin:0 0 18px;color:#f6fbff}.player-panel h2 span{color:#28baff}.adm-panel h2{color:#ffd33e!important}.adm-panel h2 span{color:#ffd33e}
+.form,.adm-check-form{display:grid;grid-template-columns:1fr 1fr;gap:11px}.form input,.adm-check-form input,.form select,.adm-check-form select{background:#f8fbff;color:#101827;border:1px solid #d7e2f1;font-weight:650;border-radius:12px;min-height:48px}.form input::placeholder,.adm-check-form input::placeholder{color:#596578}.form button,.adm-check-form button{grid-column:1/-1;min-height:52px;border-radius:13px;font-size:17px;font-weight:900}.player-panel button{background:linear-gradient(135deg,#19b9ff,#0066d9);border-color:#38c2ff;color:#fff;box-shadow:0 7px 20px rgba(0,145,255,.35)}.adm-panel button{background:linear-gradient(135deg,#ffe45c,#e9a900);border-color:#ffdc42;color:#201700;box-shadow:0 7px 20px rgba(255,190,0,.3)}
+/* Animação de bola exclusiva do campo de nome dos jogadores (painel azul). */
+.player-name-wrap{position:relative;grid-column:1/-1;min-width:0}
+.player-name-wrap input{width:100%;padding-right:88px}
+.player-ball{position:absolute;right:48px;top:50%;font-size:25px;line-height:1;opacity:0;pointer-events:none;transform:translateY(-50%) scale(.55) rotate(-120deg)}
+.player-name-status{position:absolute;right:13px;top:50%;transform:translateY(-50%);width:27px;height:27px;display:none;align-items:center;justify-content:center;border-radius:50%;font-size:20px;font-weight:1000;line-height:1;pointer-events:none}
+.player-name-status.valid{display:flex;color:#087b35;background:#d9ffe5;border:1px solid #20b65a}
+.player-name-status.invalid{display:flex;color:#b42318;background:#ffe1df;border:1px solid #e45b52}
+.player-name-wrap.is-typing .player-ball{opacity:1;animation:playerBallBounce .85s cubic-bezier(.45,.05,.55,.95) infinite}
+@keyframes playerBallBounce{0%,100%{transform:translateY(-50%) scale(1) rotate(-18deg)}50%{transform:translateY(calc(-50% - 7px)) scale(1.08) rotate(28deg)}}
+@media(prefers-reduced-motion:reduce){.player-name-wrap.is-typing .player-ball{animation:none;transform:translateY(-50%)}}
+.adm-code-wrap{grid-column:1/-1}.adm-result{grid-column:1/-1;text-align:center}.adm-result.success{color:#7aff9d}.adm-result.error{color:#ff9292}
+.entry-grid{grid-template-columns:minmax(0,1fr)}
+.metric-strip{margin:14px 0;grid-template-columns:repeat(2,minmax(0,1fr))}}.metric-strip .card{background:rgba(4,13,26,.86);border:1px solid rgba(255,195,36,.5);text-align:center;border-radius:16px}.metric-strip .metric{color:#ffcf37;background:none;-webkit-text-fill-color:#ffcf37;text-shadow:0 0 14px rgba(255,194,39,.22)}.queue-panel{background:rgba(4,13,26,.9);border:1px solid rgba(255,196,47,.4);backdrop-filter:blur(10px)}.queue-panel h2{color:#ffd34a}.foot{color:#fff;text-shadow:0 2px 8px #000;font-weight:700}
+@media(max-width:760px){body{background-attachment:scroll}.hero-head{grid-template-columns:1fr auto;gap:12px}.hero-slogan{grid-column:1/-1;grid-row:2;text-align:left}.brand-mark{width:68px;height:68px}.clock{min-width:0;padding:8px;font-size:12px}.entry-grid{grid-template-columns:1fr;gap:14px}.entry-grid .panel{padding:17px}.form,.adm-check-form{grid-template-columns:1fr}.form button,.form .adm-code-wrap{grid-column:1}.metric-strip{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.metric-strip .card{padding:10px}.metric-strip .metric{font-size:20px}.countdown-grid{gap:6px}.countdown-grid>div{padding:9px 2px}.countdown-grid span{font-size:9px}}
+
+
+.daily-verse{margin-top:9px;padding:9px 11px;border-top:1px solid rgba(255,207,50,.35);max-width:340px;margin-left:auto;text-align:center;white-space:normal}
+.verse-label{font-size:9px;letter-spacing:1.5px;font-weight:900;color:#ffe28a;margin-bottom:4px}
+#verseText{font-size:12px;line-height:1.35;color:#fff;font-weight:700;text-shadow:0 1px 5px #000}
+.verse-ref{font-size:10px;color:#ffd34d;font-weight:900;margin-top:4px}
+@media(max-width:760px){.daily-verse{max-width:none;margin-left:0;padding:7px 4px}.verse-label{font-size:8px}#verseText{font-size:11px}}
+
+.location-panel{display:flex;align-items:center;gap:14px;margin:14px 0;padding:16px 18px;border:1px solid rgba(255,207,50,.45);background:linear-gradient(110deg,rgba(8,24,42,.96),rgba(18,42,61,.9));box-shadow:0 8px 26px rgba(0,0,0,.25)}
+.location-icon{font-size:30px;filter:drop-shadow(0 0 8px rgba(255,207,50,.4))}
+.location-info{flex:1;min-width:0}.location-label{font-size:10px;letter-spacing:1.8px;font-weight:900;color:#ffd34d}.location-info h2{margin:3px 0;font-size:19px;color:#fff}
+.location-link{display:inline-flex;align-items:center;justify-content:center;padding:11px 15px;border-radius:10px;background:linear-gradient(135deg,#ffd34d,#e7a91b);color:#172235;font-weight:900;text-decoration:none;text-align:center;box-shadow:0 4px 14px rgba(231,169,27,.2)}
+.location-link:hover{filter:brightness(1.08);transform:translateY(-1px)}
+@media(max-width:600px){.location-panel{flex-wrap:wrap}.location-info{flex:1 1 calc(100% - 55px)}.location-link{width:100%}}
+
+
+/* Efeitos permanentes nas três áreas de entrada. */
+#entryCategory{font-weight:950;letter-spacing:.45px;transition:background .25s,border-color .25s,box-shadow .25s,color .25s}
+#entryCategory.category-group{color:#caffdf;background:linear-gradient(120deg,#063b25,#087a43,#063b25);border:2px solid #36ff91;box-shadow:0 0 9px #19f77b,0 0 22px rgba(25,247,123,.65),inset 0 0 13px rgba(25,247,123,.22);animation:groupPulse 1.25s ease-in-out infinite}
+#entryCategory.category-adm{color:#fff;background:linear-gradient(120deg,#28313d,#aab8c9,#f8fbff,#66788e,#28313d);border:2px solid #f5fbff;box-shadow:0 0 10px #fff,0 0 24px rgba(210,232,255,.8),inset 0 0 14px rgba(255,255,255,.55);animation:diamondPulse 1.4s ease-in-out infinite}
+#entryCategory.category-guest{color:#fff;background:linear-gradient(120deg,#515a68,#fff,#cbd5e1,#fff,#515a68);border:2px solid #fff;box-shadow:0 0 10px #fff,0 0 24px rgba(255,255,255,.7),inset 0 0 14px rgba(255,255,255,.35);animation:whitePulse 1.5s ease-in-out infinite}
+@keyframes groupPulse{0%,100%{filter:brightness(.88);box-shadow:0 0 7px #19f77b,0 0 14px rgba(25,247,123,.4)}50%{filter:brightness(1.3);box-shadow:0 0 14px #19f77b,0 0 30px rgba(25,247,123,.85)}}
+@keyframes diamondPulse{0%,100%{filter:brightness(.9);box-shadow:0 0 8px #dcecff,0 0 17px rgba(210,232,255,.5)}50%{filter:brightness(1.35);box-shadow:0 0 16px #fff,0 0 32px rgba(210,232,255,.95)}}
+@keyframes whitePulse{0%,100%{filter:brightness(.9);box-shadow:0 0 8px #fff,0 0 16px rgba(255,255,255,.45)}50%{filter:brightness(1.3);box-shadow:0 0 15px #fff,0 0 30px rgba(255,255,255,.9)}}
+.goalkeeper-panel{border:2px solid #45c9ff;box-shadow:0 0 18px rgba(40,180,255,.25),inset 0 0 16px rgba(40,180,255,.06)}
+.goalkeeper-panel h2{color:#8bdcff!important}
+.remove-queue-panel{border:2px solid #ff263d;box-shadow:0 0 15px rgba(255,30,55,.3),inset 0 0 16px rgba(255,30,55,.08)}
+.remove-queue-panel h2{color:#ff6676!important}
+#removeQueueSelect{width:100%;min-height:50px;color:#fff;background:linear-gradient(110deg,#650b18,#b5122a,#650b18);border:2px solid #ff4359;font-weight:900;box-shadow:0 0 10px rgba(255,25,55,.75),0 0 24px rgba(255,25,55,.4);animation:removeFieldPulse 1.25s ease-in-out infinite}
+#removeQueueBtn{width:100%;min-height:50px;color:#fff;background:linear-gradient(120deg,#ff6676,#c90025,#ff334d);border:2px solid #ff9aa5;font-weight:1000;letter-spacing:.6px;box-shadow:0 0 12px rgba(255,25,55,.85),0 0 25px rgba(255,25,55,.45);animation:removeFieldPulse 1.25s ease-in-out infinite}
+#removeQueueBtn:disabled{opacity:.55;filter:grayscale(.5)}
+.removal-history{margin-top:18px;padding:14px;border:1px solid rgba(255,80,100,.35);border-radius:13px;background:rgba(30,8,17,.55)}.removal-history h3{margin:0 0 6px;color:#ff9aa5;font-size:15px;letter-spacing:.6px}.removal-history-list{margin-top:10px;max-height:280px;overflow:auto}.removal-history-item{padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.1);font-size:13px;line-height:1.45}.removal-history-item:last-child{border-bottom:0}.removal-history-item strong{color:#fff}.removal-history-item time{display:block;color:#aab8ca;font-size:11px;margin-top:3px}
+@keyframes removeFieldPulse{0%,100%{filter:brightness(.9);box-shadow:0 0 8px rgba(255,25,55,.5),0 0 14px rgba(255,25,55,.25)}50%{filter:brightness(1.3);box-shadow:0 0 16px rgba(255,25,55,.95),0 0 32px rgba(255,25,55,.6)}}
+@media(prefers-reduced-motion:reduce){#entryCategory,#removeQueueSelect,#removeQueueBtn{animation:none!important}}
+
+
+/* Painel de entrada acompanha a categoria escolhida. */
+.entry-grid .player-panel{
+  transition:background .35s ease,border-color .35s ease,box-shadow .35s ease,filter .35s ease;
+  background:linear-gradient(145deg,rgba(3,16,33,.96),rgba(4,9,21,.94));
+}
+.entry-grid .player-panel.entry-category-group{
+  background:linear-gradient(125deg,rgba(0,48,24,.98),rgba(0,116,55,.96),rgba(0,48,24,.98));
+  border:2px solid #36ff91;
+  box-shadow:0 0 12px #19f77b,0 0 32px rgba(25,247,123,.72),inset 0 0 28px rgba(25,247,123,.22);
+  animation:entryPanelGreen 1.3s ease-in-out infinite;
+}
+.entry-grid .player-panel.entry-category-adm{
+  background:linear-gradient(125deg,#4d3100,#b77a08,#ffe59a,#a86b00,#392300);
+  border:2px solid #ffe18a;
+  box-shadow:0 0 14px #ffd34a,0 0 34px rgba(255,190,20,.78),inset 0 0 28px rgba(255,230,150,.25);
+  animation:entryPanelGold 1.25s ease-in-out infinite;
+}
+.entry-grid .player-panel.entry-category-guest{
+  background:linear-gradient(135deg,#fff,#e9edf2,#fff,#d9dee5);
+  border:2px solid #fff;
+  box-shadow:0 0 14px #fff,0 0 32px rgba(255,255,255,.75),inset 0 0 26px rgba(0,0,0,.13);
+  animation:entryPanelWhite 1.5s ease-in-out infinite;
+}
+.entry-grid .player-panel.entry-category-guest h2,
+.entry-grid .player-panel.entry-category-guest h2 span,
+.entry-grid .player-panel.entry-category-guest .muted{color:#111827!important;text-shadow:0 1px 2px rgba(255,255,255,.75)}
+#entryCategory.category-group{color:#eafff2;background:linear-gradient(120deg,#063b25,#087a43,#063b25);text-shadow:0 0 8px #39ff9b}
+#entryCategory.category-adm{color:#fff8dc;background:linear-gradient(120deg,#5b3900,#d69b16,#fff0b0,#b97800,#5b3900);border-color:#ffe18a;text-shadow:0 0 3px #fff,0 0 9px #ffdc62,0 0 15px #ff9d00;box-shadow:0 0 12px #ffd34a,0 0 28px rgba(255,190,20,.8),inset 0 0 14px rgba(255,255,255,.45);animation:diamondPulse 1.25s ease-in-out infinite}
+#entryCategory.category-guest{color:#111!important;background:linear-gradient(120deg,#fff,#e9edf2,#fff);border-color:#fff;text-shadow:0 0 3px #fff,0 0 8px #111;box-shadow:0 0 12px #fff,0 0 26px rgba(255,255,255,.8),inset 0 0 12px rgba(0,0,0,.16)}
+@keyframes entryPanelGreen{0%,100%{filter:brightness(.94);box-shadow:0 0 10px #19f77b,0 0 22px rgba(25,247,123,.5),inset 0 0 20px rgba(25,247,123,.16)}50%{filter:brightness(1.16);box-shadow:0 0 18px #19f77b,0 0 40px rgba(25,247,123,.9),inset 0 0 32px rgba(25,247,123,.3)}}
+@keyframes entryPanelGold{0%,100%{filter:brightness(.94);box-shadow:0 0 10px #ffd34a,0 0 22px rgba(255,190,20,.52),inset 0 0 20px rgba(255,230,150,.14)}50%{filter:brightness(1.2);box-shadow:0 0 18px #ffe18a,0 0 42px rgba(255,190,20,.95),inset 0 0 32px rgba(255,230,150,.32)}}
+@keyframes entryPanelWhite{0%,100%{filter:brightness(.96);box-shadow:0 0 10px #fff,0 0 22px rgba(255,255,255,.5),inset 0 0 18px rgba(0,0,0,.1)}50%{filter:brightness(1.12);box-shadow:0 0 18px #fff,0 0 38px rgba(255,255,255,.92),inset 0 0 28px rgba(0,0,0,.17)}}
+@media(prefers-reduced-motion:reduce){.entry-grid .player-panel,#entryCategory{animation:none!important}}
+
+
+/* Reduz custo de pintura em celulares e pausa animações fora da tela. */
+@media(max-width:600px){
+  .card,.panel{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(7,16,29,.97)}
+}
+body.page-hidden *{animation-play-state:paused!important;transition:none!important}
+
+.zap-admin-tools{margin-top:18px;padding:15px;border:1px solid rgba(255,205,80,.5);border-radius:13px;background:rgba(32,24,8,.45);display:grid;gap:9px}.zap-admin-tools[hidden]{display:none!important}.zap-admin-tools h3{margin:0;color:#ffdf8b;font-size:15px;letter-spacing:.5px}.zap-admin-tools input{width:100%;min-height:44px}.zap-admin-tools button{width:100%;min-height:45px;background:linear-gradient(120deg,#8b6500,#d8a92d,#8b6500);color:#171006;border:1px solid #ffe18a;font-weight:900}.zap-admin-list{display:grid;gap:9px}.zap-admin-card{padding:11px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:rgba(5,12,22,.72)}.zap-admin-card strong{display:block}.zap-admin-card small{display:block;color:#aebdd0;margin:4px 0 9px}.zap-admin-actions{display:flex;gap:8px;flex-wrap:wrap}.zap-admin-actions button{flex:1;min-width:120px}.zap-admin-actions .reject,.zap-admin-actions .revoke{background:#651725;color:#fff;border-color:#ff6478}.zap-admin-section-title{margin:8px 0 0;color:#ffe29a;font-weight:900;font-size:13px}@media(max-width:520px){.zap-admin-actions{flex-direction:column}.zap-admin-actions button{width:100%}}
+/* Funções administrativas foram centralizadas no Site de Gerenciamento. */
+#zapAdminReopen,
+#zapAdminTools,
+.removal-history { display: none !important; }
+/* Os seletores de nome registrado e categoria deixam de aparecer na entrada pública. */
+#savedVisitorSelect,#entryCategory{display:none!important}
+.points-guide-panel{border-color:rgba(255,200,87,.38);background:linear-gradient(145deg,rgba(28,31,40,.96),rgba(8,18,32,.96))}.points-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}.points-guide-grid>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border:1px solid rgba(255,200,87,.22);border-radius:11px;background:rgba(5,14,26,.72)}.points-guide-grid strong{font-size:13px;color:#e7edf7}.points-guide-grid b{white-space:nowrap;color:#ffd34a;font-size:16px}@media(max-width:560px){.points-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.points-guide-grid>div{padding:10px}}
+  .zap-admin-tools,#zapAdminTools,#admNameSelect,.admin-only,.adm-only{display:none!important}
+</style>
+<style>
+#site-maintenance-overlay[hidden]{display:none!important}
+#site-maintenance-overlay{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at top,#17452c,#06140f 72%);color:#f4fff4;text-align:center}
+#site-maintenance-overlay .maintenance-card{width:min(100%,480px);padding:32px 24px;border:1px solid rgba(184,243,107,.35);border-radius:22px;background:rgba(5,22,14,.94);box-shadow:0 24px 80px rgba(0,0,0,.48)}
+#site-maintenance-overlay .maintenance-ball{font-size:48px;margin-bottom:12px}
+#site-maintenance-overlay .maintenance-kicker{color:#b8f36b;font-weight:900;letter-spacing:.18em;font-size:12px}
+#site-maintenance-overlay h1{font-size:clamp(25px,6vw,36px);line-height:1.15;margin:12px 0}
+#site-maintenance-overlay p{line-height:1.6;color:#e0eee2}
+#site-maintenance-overlay span{display:block;margin-top:18px;color:#b8f36b;font-size:13px;font-weight:700}
+</style>
+
+
+<style>
+.world-champion-tab-shell{padding:10px;margin:0 0 14px;border-color:rgba(255,200,87,.48);background:linear-gradient(135deg,rgba(37,27,9,.88),rgba(7,16,29,.94))}
+.world-champion-tab{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid rgba(255,200,87,.62);border-radius:12px;background:linear-gradient(110deg,#4a3510,#1c2636 70%);color:#ffe08a;font-weight:950;letter-spacing:.04em;text-align:left;cursor:pointer}
+.world-champion-tab span{font-size:22px;line-height:1}
+.world-champion-panel{padding:18px 5px 6px}
+.world-champion-heading{color:#ffe08a;font-size:20px;font-weight:950;text-align:center;text-shadow:0 0 12px rgba(255,200,87,.35)}
+.world-champion-description{color:#d6e0ed;text-align:center;line-height:1.55;font-size:13px}
+.world-champion-current{margin:14px 0;padding:15px;border:1px solid rgba(255,200,87,.34);border-radius:13px;background:rgba(4,12,24,.78);text-align:center}
+.world-champion-current strong{display:block;color:#ffe08a;font-size:17px;margin-bottom:7px}
+.world-champion-dates{color:#e6edf6;font-weight:800;line-height:1.7}
+.world-champion-prize{margin-top:9px;color:#f6d28a;font-weight:900}
+.world-champion-history-title{margin:18px 0 9px;color:#ffe08a;font-size:12px;font-weight:950;letter-spacing:.08em}
+.world-champion-history{display:grid;gap:8px}
+.world-champion-history-item{padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(5,13,25,.7)}
+.world-champion-history-item strong{display:block;color:#fff;margin-bottom:4px}
+.world-champion-history-item span{display:block;color:var(--muted);font-size:12px;line-height:1.5}
+@media(max-width:560px){.world-champion-heading{font-size:17px}.world-champion-tab{font-size:13px}}
+</style>
+
+
+<style id="pelada-futuristic-skin">
+/* Pelada Online — camada exclusivamente visual; não altera HTML funcional ou JavaScript. */
+:root{
+  --bg:#030807;--panel:#07130f;--line:rgba(74,255,166,.24);
+  --muted:#a8c9b8;--white:#f3fff8;--green:#35ff9b;--green-glow:rgba(53,255,155,.24);
+}
+html{background:#020604}
+body{
+  background:
+    radial-gradient(ellipse at 50% -15%,rgba(24,160,91,.22),transparent 52%),
+    radial-gradient(circle at 8% 35%,rgba(0,255,153,.07),transparent 28%),
+    linear-gradient(145deg,#020604 0%,#06130e 48%,#020705 100%) fixed!important;
+  color:#f3fff8;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.16;
+  background-image:linear-gradient(rgba(91,255,177,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(91,255,177,.07) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:linear-gradient(to bottom,black,transparent 85%);
+}
+.site-shell{position:relative;z-index:1;max-width:1180px;padding:28px 18px 56px}
+.hero-head{
+  position:relative;padding:22px;border:1px solid rgba(67,255,164,.28);border-radius:26px;
+  background:linear-gradient(125deg,rgba(8,30,20,.92),rgba(4,13,10,.88));
+  box-shadow:0 18px 55px rgba(0,0,0,.38),0 0 32px rgba(44,255,145,.08),inset 0 1px rgba(255,255,255,.07);
+  overflow:hidden;
+}
+.hero-head:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 20%,rgba(94,255,177,.055) 48%,transparent 72%);
+  transform:translateX(-100%);animation:peladaScan 9s ease-in-out infinite;
+}
+.brand-mark{border-radius:24px;filter:drop-shadow(0 0 16px rgba(56,255,156,.42));transition:transform .3s,filter .3s}
+.brand-mark:hover{transform:translateY(-3px) rotate(-3deg);filter:drop-shadow(0 0 23px rgba(56,255,156,.7))}
+.brand-kicker{color:#62ffb0!important;letter-spacing:3px}
+.hero-head h1{letter-spacing:2px;text-shadow:0 0 22px rgba(52,255,155,.18)}
+.hero-head h1 span{color:#55ffac;text-shadow:0 0 18px rgba(52,255,155,.42)}
+.hero-slogan{color:#eafff2;text-shadow:0 0 18px rgba(53,255,155,.2)}
+.clock{
+  color:#69ffb4!important;border:1px solid rgba(66,255,165,.27);border-radius:18px;
+  padding:13px 15px;background:rgba(2,14,9,.72);box-shadow:0 0 22px rgba(43,255,148,.08),inset 0 1px rgba(255,255,255,.06)
+}
+.daily-verse{border-top:1px solid rgba(70,255,163,.17);margin-top:10px;padding-top:9px}
+.verse-label{color:#70ffb7}
+.panel,.card,.countdown-panel,.location-panel{
+  border:1px solid rgba(75,255,169,.2)!important;border-radius:20px!important;
+  background:linear-gradient(145deg,rgba(9,27,19,.96),rgba(4,14,10,.96))!important;
+  box-shadow:0 14px 36px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.045);
+  backdrop-filter:blur(14px);
+}
+.panel h2,.panel h3{color:#eafff2;letter-spacing:.55px}
+.location-panel{border-color:rgba(75,255,169,.32)!important}
+.location-icon{filter:drop-shadow(0 0 10px rgba(55,255,155,.55))}
+.location-label{color:#65ffb0}
+.location-link{border:1px solid rgba(67,255,164,.4);border-radius:12px;padding:10px 13px;background:rgba(45,255,145,.09);color:#aaffd0}
+.countdown-panel{border-color:rgba(66,255,160,.32)!important}
+.countdown-headline{color:#75ffb9;text-shadow:0 0 18px rgba(52,255,155,.28)}
+.countdown-grid>div{background:rgba(1,11,7,.8);border:1px solid rgba(69,255,163,.22);box-shadow:inset 0 0 18px rgba(42,255,143,.045)}
+.countdown-grid strong{color:#75ffb9;text-shadow:0 0 14px rgba(53,255,155,.32)}
+.countdown-label,.countdown-foot{color:#b4d9c5}
+.metric-strip .card{transition:transform .25s,border-color .25s,box-shadow .25s}
+.metric-strip .card:hover{transform:translateY(-4px);border-color:rgba(83,255,172,.55)!important;box-shadow:0 0 25px rgba(45,255,145,.12)}
+.metric{color:#83ffc0;background:none;-webkit-text-fill-color:#83ffc0;text-shadow:0 0 18px rgba(52,255,155,.22)}
+input,select{
+  background:rgba(2,13,8,.92)!important;color:#f2fff7!important;
+  border:1px solid rgba(87,255,173,.25)!important;border-radius:13px!important;
+  transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+input:focus,select:focus{outline:none;border-color:#55ffab!important;box-shadow:0 0 0 3px rgba(53,255,155,.13),0 0 20px rgba(53,255,155,.12)!important}
+button{
+  border:1px solid rgba(127,255,190,.45)!important;border-radius:13px!important;
+  background:linear-gradient(135deg,#63ffb0,#17b96d)!important;color:#032012!important;
+  box-shadow:0 7px 22px rgba(29,221,122,.18),inset 0 1px rgba(255,255,255,.3);
+  transition:transform .2s,filter .2s,box-shadow .2s;
+}
+button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 10px 28px rgba(29,221,122,.28),0 0 16px rgba(53,255,155,.14)}
+button:active:not(:disabled){transform:translateY(0) scale(.985)}
+button.secondary{background:linear-gradient(135deg,#142b20,#0a1b12)!important;color:#dffff0!important;border-color:rgba(88,255,174,.25)!important}
+.notice{border-radius:14px;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.person{
+  background:linear-gradient(110deg,rgba(8,29,19,.98),rgba(4,18,11,.98))!important;
+  border:1px solid rgba(76,255,165,.19)!important;border-radius:14px!important;
+  box-shadow:0 7px 18px rgba(0,0,0,.18);transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.person:hover{transform:translateX(3px);border-color:rgba(84,255,174,.48)!important;box-shadow:0 8px 22px rgba(0,0,0,.25),0 0 16px rgba(53,255,155,.08)}
+.num{background:rgba(44,255,151,.12)!important;color:#9dffca!important;border:1px solid rgba(74,255,163,.18)}
+.name{color:#f2fff7}
+.queue-panel,.goalkeeper-panel,.remove-queue-panel{border-color:rgba(73,255,164,.25)!important}
+.player-panel{border-color:rgba(73,255,164,.38)!important;box-shadow:0 0 25px rgba(40,255,145,.08),inset 0 0 20px rgba(40,255,145,.035)!important}
+.foot{color:#91bba5}
+#site-maintenance-overlay{z-index:9999}
+@keyframes peladaScan{0%,65%{transform:translateX(-100%)}90%,100%{transform:translateX(100%)}}
+@media(max-width:760px){
+ .site-shell{padding:14px 12px 38px}
+ .hero-head{padding:17px;border-radius:20px}
+ .hero-slogan{font-size:20px}
+ .clock{padding:10px}
+ .panel,.card,.countdown-panel,.location-panel{border-radius:16px!important}
+ .person:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* Ajustes de desempenho para celulares: manter o tema e reduzir efeitos caros. */
+html,body{background-attachment:scroll!important}
+body{background-image:linear-gradient(145deg,#020604 0%,#06130e 48%,#020705 100%)!important}
+body:before{display:none!important}
+.hero-head{box-shadow:0 5px 16px rgba(0,0,0,.22)!important}
+.hero-head:after{display:none!important;animation:none!important}
+.brand-mark{filter:none!important;transition:none!important}
+.brand-mark:hover{transform:none!important;filter:none!important}
+.clock{box-shadow:none!important}
+.panel,.card,.countdown-panel,.location-panel{
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.035)!important
+}
+.metric-strip .card,.person,button,input,select{transition:none!important}
+.metric-strip .card:hover,.person:hover,button:hover:not(:disabled){
+  transform:none!important;filter:none!important
+}
+button{box-shadow:none!important}
+button:hover:not(:disabled){box-shadow:none!important}
+.countdown-grid strong,.metric,.hero-head h1,.hero-head h1 span,.hero-slogan,.countdown-headline{
+  text-shadow:none!important
+}
+.location-icon{filter:none!important}
+@media(max-width:760px){
+ .site-shell{padding:12px 10px 28px}
+ .hero-head{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+
+<style>
+.teams-panel{border:1px solid rgba(64,190,255,.42);background:linear-gradient(145deg,rgba(5,23,43,.96),rgba(8,15,30,.96))}
+.teams-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.teams-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.team-card{padding:14px;border:1px solid rgba(65,178,255,.38);border-radius:14px;background:linear-gradient(145deg,rgba(13,43,70,.92),rgba(8,23,40,.96));box-shadow:inset 0 1px rgba(255,255,255,.05)}
+.team-card h3{margin:0 0 10px;color:#75d2ff;font-size:16px}
+.team-card ol{margin:0;padding-left:23px;line-height:1.9}
+.team-card li{overflow-wrap:anywhere}
+.team-card .team-count{font-size:11px;color:#b6cce0;margin-top:8px}
+.teams-status{min-height:20px;margin:8px 0;color:#b9d4e9;font-size:13px}
+@media(max-width:520px){.teams-actions button{width:100%}.teams-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="site-maintenance-overlay" hidden role="alert" aria-live="assertive">
+  <div class="maintenance-card">
+    <div class="maintenance-ball" aria-hidden="true">⚽</div>
+    <p class="maintenance-kicker">PELADA ONLINE</p>
+    <h1>Site temporariamente desligado</h1>
+    <p>Estamos em manutenção. O acesso à fila será liberado em breve.</p>
+    <span>Seus dados e seu histórico permanecem preservados.</span>
+  </div>
+</div>
+<main class="site-shell">
+<header class="hero-head">
+  <div class="brand-lockup"><div class="brand-emblem-wrap"><div class="brand-mark"><img src="/icon.svg" alt="Escudo Pelada Online 2027 com bola" width="48" height="48" decoding="async" fetchpriority="high"></div></div><div><div class="brand-kicker">JUNTOS PELO ESPORTE</div><h1>PELADA <span>ONLINE</span></h1><div class="sub">Lista automática • ordem de chegada</div></div></div>
+  <div class="hero-slogan">Amizade, Respeito<br><strong>e Futebol!</strong></div>
+  <div class="clock"><div id="weekday" style="font-size:18px;text-transform:capitalize">Carregando dia da semana...</div><div id="clock">--/--/---- --:--:--</div><div class="sub">Horário de Natal – RN</div><div class="daily-verse" aria-live="polite"><div class="verse-label">✝ VERSÍCULO DO MOMENTO</div><div id="verseText">“O Senhor é meu pastor e nada me faltará.”</div><div id="verseRef" class="verse-ref">Salmos 23:1</div></div></div>
+</header>
+<section class="panel" style="text-align:center;padding:12px 16px;margin:0 0 14px"><a href="/guia.html" style="display:inline-block;color:#ffe08a;font-weight:900;text-decoration:none;padding:8px 14px;border:1px solid rgba(255,205,80,.55);border-radius:10px;background:rgba(32,24,8,.35)">📘 ABRIR GUIA COMPLETO DE UTILIZAÇÃO</a></section>
+
+<section class="panel personal-name-panel" aria-label="Identificação neste aparelho">
+  <div id="welcomeMessage" class="welcome-message" aria-live="polite" hidden></div>
+</section>
+<section class="panel location-panel" aria-label="Localização da pelada">
+ <div class="location-icon" aria-hidden="true">📍</div>
+ <div class="location-info"><div class="location-label">LOCAL DA PELADA</div><h2>Quadra CJ Alvorada</h2><div class="muted">Ponto de encontro dos jogadores</div></div>
+ <a class="location-link" href="https://www.google.com/maps/search/?api=1&query=Quadra%20CJ%20Alvorada" target="_blank" rel="noopener noreferrer">📍 Ver no Google Maps</a>
+</section>
+<section class="card countdown-panel" aria-live="polite">
+ <div id="headlineStatus" class="countdown-headline">LISTA ABERTA PARA INSCRIÇÃO</div>
+ <div id="countdownLabel" class="countdown-label">PRAZO PARA ENTRAR NA LISTA — DOMINGO ÀS 09:00</div>
+ <div class="countdown-grid">
+  <div><strong id="cdDays">00</strong><span>DIAS</span></div>
+  <div><strong id="cdHours">00</strong><span>HORAS</span></div>
+  <div><strong id="cdMinutes">00</strong><span>MINUTOS</span></div>
+  <div><strong id="cdSeconds">00</strong><span>SEGUNDOS</span></div>
+ </div>
+ <div id="scheduleMessage" class="countdown-foot">CRONOGRAMA AUTOMÁTICO ATIVO • ABERTURA: SEGUNDA-FEIRA ÀS 12:00 • FECHAMENTO: DOMINGO ÀS 09:00 • REINICIALIZAÇÃO: DOMINGO ÀS 09:00 (HORÁRIO DE NATAL/RN).</div>
+</section>
+
+
+
+<div id="statusNotice" class="notice status-banner">Carregando conexão com o banco de dados...</div>
+<section class="entry-grid">
+ <section class="panel player-panel"><h2 id="entryPanelTitle">⚽ ENTRADA DE PARTICIPANTES</h2>
+  <form id="joinForm" class="form player-form">
+   <select id="savedVisitorSelect" aria-label="Selecione seu nome registrado" style="display:none"><option value="">Selecione seu nome registrado</option></select>
+   <div id="playerNameWrap" class="player-name-wrap"><input id="playerName" list="playerNameSuggestions" maxlength="60" minlength="2" placeholder="Digite seu nome e sobrenome" autocomplete="off"><span class="player-ball" aria-hidden="true">⚽</span><span id="playerNameStatus" class="player-name-status" aria-live="polite" aria-label="Aguardando nome completo"></span><datalist id="playerNameSuggestions"></datalist></div>
+   <select id="admNameSelect" aria-label="Selecione seu próprio nome de ADM" style="display:none">
+    <option value="">Selecione seu próprio nome</option>
+    <option>Marcos Vinicius</option><option>Lins Fischer</option><option>Carlos Daniel</option>
+    <option>Anderson Silva</option><option>Artur Vitor</option><option>Elieser Henrique</option><option>João Tenório</option>
+   </select>
+   <select id="entryCategory" aria-label="Categoria de entrada"><option value="Convidado">CONVIDADO</option></select>
+   <select id="role" aria-label="Escolha sua posição"><option value="false">Jogador de linha</option><option value="true">🧤 Goleiro</option></select>
+   <button id="joinBtn" type="submit">➜ Entrar na Fila</button>
+  </form>
+  <div id="entryResult" class="adm-result" aria-live="polite"></div>
+  <div class="muted" style="margin-top:10px">Todos entram como convidados, sem aprovação, categorias especiais ou privilégios administrativos.</div>
+ </section>
+</section>
+<section class="cards metric-strip">
+ <div class="card"><div class="muted">👥 Lista atual</div><div class="metric" id="count">0</div></div>
+ <div class="card"><div class="muted">🧤 Goleiros</div><div class="metric" id="keepers">0</div></div>
+</section>
+<section class="panel queue-panel"><h2>📋 LISTA DE CONFIRMAÇÃO PELADA</h2><div id="sundayDates" class="muted" aria-live="polite" style="margin:-5px 0 14px;line-height:1.8;color:#ffd34a;font-weight:750">Carregando domingos do ano...</div><div class="actions" style="margin-bottom:14px"><button class="secondary" id="copyNamesBtn" type="button">COPIAR NOMES</button><span id="copyNamesResult" class="muted" role="status" aria-live="polite"></span><button class="secondary" id="refreshBtn">Atualizar lista</button></div><div id="queue" class="list"><div class="empty">Carregando jogadores...</div></div></section>
+<section class="panel teams-panel" aria-labelledby="teamsTitle">
+  <h2 id="teamsTitle">⚽ FORMAR TIMES</h2>
+  <div class="muted" style="margin:-5px 0 13px">Sorteio aleatório dos jogadores de linha em equipes de 4. Os goleiros ficam separados e não ocupam vagas.</div>
+  <div class="teams-actions">
+    <button id="drawTeamsBtn" type="button">🎲 SORTEAR TIMES</button>
+    <button id="copyTeamsBtn" class="secondary" type="button" disabled>📋 COPIAR TIMES</button>
+  </div>
+  <div id="teamsStatus" class="teams-status" role="status" aria-live="polite">Aguardando o sorteio.</div>
+  <div id="teamsResult" class="teams-grid"></div>
+</section>
+<section class="panel goalkeeper-panel"><h2>🧤 LISTA DE GOLEIROS</h2><div id="goalkeeperQueue" class="list"><div class="empty">Carregando goleiros...</div></div></section>
+<section class="panel remove-queue-panel"><h2>🔴 RETIRAR DA FILA</h2><div class="muted" id="removeQueuePermission" style="margin-bottom:10px">Carregando suas permissões de retirada...</div><select id="removeQueueSelect" aria-label="Selecione o nome para retirar da fila"><option value="">Carregando nomes...</option></select><button id="removeQueueBtn" type="button" disabled style="margin-top:10px">✖ RETIRAR NOME DA FILA</button><div id="removeQueueResult" class="adm-result" aria-live="polite"></div>
+<button id="zapAdminReopen" class="secondary" type="button" hidden style="width:100%;margin-top:12px">🛡️ ABRIR APROVAÇÃO E GESTÃO</button>
+<div class="zap-admin-tools" id="zapAdminTools" aria-label="Aprovação e gestão de cadastros ZAP">
+  <h3 style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span>🛡️ APROVAÇÃO E GESTÃO DE ZAP</span><button id="zapAdminClose" type="button" aria-label="Fechar aprovação e gestão" title="Fechar" style="width:38px;height:38px;min-height:38px;padding:0;flex:0 0 38px;border-radius:50%;background:#7b2634;color:#fff;border:1px solid #ff8b9b;font-size:22px;line-height:1">×</button></h3>
+  <div class="muted">Área exclusiva para ADMs já registrados e aprovados neste aparelho. Não é necessário PIN.</div>
+  <div id="zapAdminIdentity" class="muted"></div>
+  <button id="zapAdminLoad" type="button">CARREGAR CADASTROS ZAP</button>
+  <div id="zapAdminResult" class="adm-result" aria-live="polite"></div>
+  <div id="zapPendingList" class="zap-admin-list"></div>
+</div><div class="removal-history"><h3>📋 MOVIMENTAÇÃO DA FILA</h3><div class="muted">Registros de nomes e retiradas da fila, com data e hora.</div><div id="removalHistoryList" class="removal-history-list"><div class="empty">Carregando movimentações...</div></div></div></section>
+<div class="foot">Bora pra Pelada! • Esporte é vida! • Lista compartilhada e sincronizada pelo banco de dados</div>
+</main>
+<script>
+(() => {
+  const storageKey = 'pelada_online_visitor_name_v1';
+  const tokenKey = 'pelada_online_owner_token_v1';
+  const categoryKey = 'pelada_online_visitor_category_v1';
+  const categoryInput = document.getElementById('visitorCategory');
+  const input = document.getElementById('visitorName');
+  const button = document.getElementById('saveVisitorName');
+  const welcome = document.getElementById('welcomeMessage');
+  const feedback = document.getElementById('visitorNameFeedback');
+  const retryButton = document.getElementById('retryZapRegistration');
+  if (!input || !button || !welcome || !feedback) return;
+  const adminNames = []; // Categorias administrativas extintas.
+  const capitalizeNameWords = value => String(value || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase('pt-BR')
+    .replace(/(^|[\s'-])(\p{L})/gu, (_, separator, letter) => separator + letter.toLocaleUpperCase('pt-BR'));
+  const normalizeName = value => String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const adminNameKeys = new Set(adminNames.map(normalizeName));
+  const renderWelcome = (name, category = 'ZAP') => {
+    welcome.replaceChildren();
+    if (name) {
+      const isAdmin = adminNameKeys.has(normalizeName(name));
+      welcome.append(document.createTextNode(isAdmin ? '🛡️ Seja bem-vindo, ADM ' : 'Seja bem-vindo, '));
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'welcome-name';
+      nameSpan.textContent = name;
+      if (!isAdmin) {
+        nameSpan.classList.add(category === 'Convidado' ? 'welcome-guest' : 'welcome-zap');
+      }
+      welcome.append(nameSpan);
+      if (isAdmin) welcome.append(document.createTextNode('! Seu acesso administrativo está reconhecido neste dispositivo.'));
+    }
+    welcome.classList.toggle('adm-welcome', !!name && adminNameKeys.has(normalizeName(name)));
+    welcome.hidden = !name;
+  };
+  window.PELADA_RENDER_WELCOME = renderWelcome;
+  const createToken = () => {
+    if (crypto.randomUUID) return crypto.randomUUID().replace(/-/g, '');
+    return Array.from(crypto.getRandomValues(new Uint8Array(24)), b => b.toString(16).padStart(2, '0')).join('');
+  };
+  const tokenCookieName = 'pelada_owner_token_backup';
+  const readTokenCookie = () => {
+    const item = document.cookie.split('; ').find(part => part.startsWith(tokenCookieName + '='));
+    return item ? decodeURIComponent(item.slice(tokenCookieName.length + 1)) : '';
+  };
+  const persistToken = token => {
+    document.cookie = tokenCookieName + '=' + encodeURIComponent(token) + '; Path=/; Max-Age=31536000; SameSite=Lax; Secure';
+  };
+  const lockName = (name, category = 'ZAP') => {
+    const effectiveCategory = adminNameKeys.has(normalizeName(name)) ? 'ADM' : (['ADM','Convidado'].includes(category) ? category : 'ZAP');
+    if (categoryInput) categoryInput.value = effectiveCategory;
+    if (retryButton) retryButton.hidden = effectiveCategory !== 'ZAP';
+    localStorage.setItem(categoryKey, effectiveCategory);
+    input.value = name;
+    input.readOnly = true;
+    button.disabled = true;
+    button.textContent = 'NOME REGISTRADO';
+    renderWelcome(name, effectiveCategory);
+    const form = input.closest('.personal-name-form');
+    const label = document.querySelector('label[for="visitorName"]');
+    if (form) form.hidden = true;
+    if (label) label.hidden = true;
+    feedback.hidden = true;
+    welcome.hidden = false;
+  };
+  try {
+    const savedName = (localStorage.getItem(storageKey) || '').trim();
+    let token = localStorage.getItem(tokenKey) || readTokenCookie();
+    if (savedName) {
+      if (!/^[a-f0-9-]{32,64}$/i.test(token)) token = createToken();
+      localStorage.setItem(tokenKey, token);
+      persistToken(token);
+      window.PELADA_VISITOR_NAME = savedName;
+      window.PELADA_OWNER_TOKEN = token;
+      lockName(savedName, localStorage.getItem(categoryKey) || 'ZAP');
+    } else {
+      feedback.textContent = 'Registre seu nome uma única vez neste aparelho. Depois ele ficará permanente.';
+    }
+  } catch (error) {
+    feedback.textContent = 'O navegador não permitiu salvar sua identificação neste aparelho.';
+  }
+  const registerLocally = (name, category, token, sendRequest) => {
+    localStorage.setItem(categoryKey, category);
+    localStorage.setItem(storageKey, name);
+    localStorage.setItem(tokenKey, token);
+    persistToken(token);
+    window.PELADA_VISITOR_NAME = name;
+    window.PELADA_OWNER_TOKEN = token;
+    lockName(name, category);
+    if (sendRequest) {
+      const detail = {name,category,token};
+      if (window.PELADA_REGISTRATION_HANDLER_READY) {
+        window.dispatchEvent(new CustomEvent('pelada:visitor-registration-requested', {detail}));
+      } else {
+        window.PELADA_PENDING_REGISTRATION = detail;
+      }
+    }
+  };
+  window.addEventListener('pelada:visitor-registration-failed', event => {
+    localStorage.removeItem(storageKey);
+    localStorage.removeItem(tokenKey);
+    localStorage.removeItem(categoryKey);
+    window.PELADA_VISITOR_NAME = '';
+    window.PELADA_OWNER_TOKEN = '';
+    input.readOnly = false;
+    button.disabled = false;
+    button.textContent = 'REGISTRAR NOME';
+    const form = input.closest('.personal-name-form');
+    const label = document.querySelector('label[for="visitorName"]');
+    if (form) form.hidden = false;
+    if (label) label.hidden = false;
+    welcome.hidden = true;
+    feedback.hidden = false;
+    feedback.textContent = event.detail?.message || 'Não foi possível registrar este nome. Tente novamente.';
+  });
+  if (retryButton) retryButton.addEventListener('click', () => {
+    const savedName = (localStorage.getItem(storageKey) || '').trim();
+    const savedToken = localStorage.getItem(tokenKey) || '';
+    const savedCategory = localStorage.getItem(categoryKey) || 'ZAP';
+    if (!savedName || !/^[a-f0-9-]{32,64}$/i.test(savedToken) || savedCategory !== 'ZAP') {
+      const status = document.getElementById('registrationApprovalStatus');
+      if (status) status.textContent = 'Não foi possível recuperar os dados do cadastro neste aparelho. Atualize a página.';
+      return;
+    }
+    retryButton.disabled = true;
+    retryButton.textContent = 'REENVIANDO...';
+    const detail = {name:savedName,category:'ZAP',token:savedToken};
+    if (window.PELADA_REGISTRATION_HANDLER_READY) {
+      window.dispatchEvent(new CustomEvent('pelada:visitor-registration-requested', {detail}));
+    } else {
+      window.PELADA_PENDING_REGISTRATION = detail;
+    }
+    setTimeout(() => { retryButton.disabled = false; retryButton.textContent = 'REENVIAR CADASTRO ZAP'; }, 5000);
+  });
+  button.addEventListener('click', () => {
+    if (localStorage.getItem(storageKey)) return;
+    const name = input.value.trim().replace(/\s+/g, ' ');
+    const nameParts = name.split(/\s+/).filter(Boolean);
+    if (!name || name.length > 35 || nameParts.length < 2 || !/\p{L}/u.test(nameParts[0]) || !/\p{L}/u.test(nameParts[nameParts.length - 1])) {
+      feedback.textContent = 'REGISTRAR NOME exige nome e sobrenome. Digite seu nome completo (até 35 caracteres).';
+      input.focus();
+      return;
+    }
+    try {
+      const token = createToken();
+      let category = ['ADM','Convidado'].includes(categoryInput?.value) ? categoryInput.value : 'ZAP';
+      const isRecognizedAdmin = adminNameKeys.has(normalizeName(name));
+      if (category === 'ADM' && !isRecognizedAdmin) {
+        feedback.textContent = 'A opção ADM é exclusiva dos nomes oficiais cadastrados como administradores.';
+        input.focus();
+        return;
+      }
+      if (isRecognizedAdmin) category = 'ADM';
+      registerLocally(name, category, token, true);
+    } catch (error) {
+      feedback.textContent = 'Não foi possível salvar. Verifique as permissões do navegador.';
+    }
+  });
+})();
+</script>
+<script>
+window.supabaseReady.then(async () => {
+  const SUPABASE_URL = "https://hsrzvjwygzoleylunihi.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_04GxH8RQgOJXlrROGPugew_GrHcTMy8";
+  let ownerToken = window.PELADA_OWNER_TOKEN || "";
+  let visitorName = window.PELADA_VISITOR_NAME || "";
+  window.addEventListener('pelada:visitor-registered', () => {
+    ownerToken = window.PELADA_OWNER_TOKEN || "";
+    visitorName = window.PELADA_VISITOR_NAME || "";
+    refreshOwnedEntries().catch(error => console.warn('Não foi possível atualizar os cadastros deste aparelho:', error));
+  });
+  // Evita que uma requisição REST sem resposta deixe a página presa em "Carregando conexão".
+  // O timeout vale para chamadas HTTP do Supabase; a conexão Realtime continua usando WebSocket.
+  const supabaseFetchWithTimeout = (input, init = {}) => {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(new Error('Tempo limite de conexão com o banco.')), 12000);
+    if (init.signal) {
+      if (init.signal.aborted) controller.abort(init.signal.reason);
+      else init.signal.addEventListener('abort', () => controller.abort(init.signal.reason), {once:true});
+    }
+    return fetch(input, {...init, signal:controller.signal}).finally(() => clearTimeout(timeoutId));
+  };
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+    global: {fetch:supabaseFetchWithTimeout}
+  });
+  const maintenanceOverlay = document.getElementById('site-maintenance-overlay');
+  async function refreshPublicSiteAvailability() {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 6000);
+    try {
+      const response = await fetch(SUPABASE_URL + '/functions/v1/pelada-adm-entry', {
+        method: 'POST',
+        signal: controller.signal,
+        headers: {'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer ' + SUPABASE_KEY},
+        body: JSON.stringify({action:'site-status',server_id:'servidor-01'})
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || 'Não foi possível consultar o status.');
+      if (maintenanceOverlay) maintenanceOverlay.hidden = result.active === true;
+    } catch (error) {
+      console.warn('Status de disponibilidade indisponível; mantendo o site e a fila carregáveis:', error);
+    } finally {
+      clearTimeout(timeoutId);
+    }
+  }
+  // A consulta auxiliar de manutenção não pode bloquear relógio, cronograma ou fila.
+  refreshPublicSiteAvailability();
+  setInterval(refreshPublicSiteAvailability, 10000);
+  window.PELADA_REGISTRATION_APPROVED = false;
+  let players = [], isOpen = false;
+  // O relógio do site usa o horário retornado pelo banco, mantendo todos os aparelhos alinhados.
+  let serverClockOffsetMs = 0;
+  function getSynchronizedNow() { return new Date(Date.now() + serverClockOffsetMs); }
+  const $ = id => document.getElementById(id);
+
+  function updateClock() {
+    const now = getSynchronizedNow();
+    $('weekday').textContent = new Intl.DateTimeFormat('pt-BR', {timeZone:'America/Fortaleza', weekday:'long'}).format(now);
+    $('clock').textContent = new Intl.DateTimeFormat('pt-BR', {timeZone:'America/Fortaleza', day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit'}).format(now);
+  }
+  setInterval(() => { if (!document.hidden) updateClock(); }, 1000);
+  updateClock();
+
+  function fortalezaParts(date = getSynchronizedNow()) {
+    const parts = new Intl.DateTimeFormat('en-GB', {timeZone:'America/Fortaleza', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'}).formatToParts(date);
+    const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+    return {year:Number(values.year), month:Number(values.month), day:Number(values.day), hour:Number(values.hour), minute:Number(values.minute), second:Number(values.second)};
+  }
+  function fortalezaTarget(parts, hour) {
+    // Natal/RN permanece em UTC-3; converte o horário local-alvo para um instante UTC.
+    return new Date(Date.UTC(parts.year, parts.month - 1, parts.day, hour + 3, 0, 0));
+  }
+  function updateCountdown() {
+    const now = getSynchronizedNow();
+    const local = fortalezaParts(now);
+    const localMidnightUtc = Date.UTC(local.year, local.month - 1, local.day, 3, 0, 0);
+    const weekday = new Date(localMidnightUtc).getUTCDay();
+    let target;
+    let label;
+    if (isOpen) {
+      const daysUntilSunday = (7 - weekday) % 7;
+      const sunday = new Date(localMidnightUtc + daysUntilSunday * 86400000);
+      target = fortalezaTarget({year:sunday.getUTCFullYear(), month:sunday.getUTCMonth()+1, day:sunday.getUTCDate()}, 9);
+      label = 'PRAZO PARA ENTRAR NA LISTA — DOMINGO ÀS 09:00';
+    } else {
+      const daysUntilMonday = (8 - weekday) % 7;
+      const monday = new Date(localMidnightUtc + daysUntilMonday * 86400000);
+      target = fortalezaTarget({year:monday.getUTCFullYear(), month:monday.getUTCMonth()+1, day:monday.getUTCDate()}, 12);
+      label = 'TEMPO ATÉ A REABERTURA — SEGUNDA-FEIRA ÀS 12:00';
+    }
+    const totalSeconds = Math.max(0, Math.floor((target.getTime() - now.getTime()) / 1000));
+    const values = [Math.floor(totalSeconds/86400), Math.floor((totalSeconds%86400)/3600), Math.floor((totalSeconds%3600)/60), totalSeconds%60];
+    ['cdDays','cdHours','cdMinutes','cdSeconds'].forEach((id,index) => { $(id).textContent = String(values[index]).padStart(2,'0'); });
+    $('countdownLabel').textContent = label;
+    $('scheduleMessage').textContent = 'CRONOGRAMA AUTOMÁTICO ATIVO • ABERTURA: SEGUNDA-FEIRA ÀS 12:00 • FECHAMENTO: DOMINGO ÀS 09:00 • REINICIALIZAÇÃO: DOMINGO ÀS 09:00 (HORÁRIO DE NATAL/RN).';
+  }
+  setInterval(() => { if (!document.hidden) updateCountdown(); }, 1000);
+  updateCountdown();
+
+  // Versículos bíblicos alternados automaticamente a cada 30 segundos.
+  const bibleVerses = [
+    {text:'O Senhor é meu pastor e nada me faltará.', ref:'Salmos 23:1'},
+    {text:'Tudo posso naquele que me fortalece.', ref:'Filipenses 4:13'},
+    {text:'Porque Deus amou o mundo de tal maneira...', ref:'João 3:16'},
+    {text:'Sede fortes e corajosos; não temais.', ref:'Deuteronômio 31:6'},
+    {text:'Entrega o teu caminho ao Senhor; confia nele.', ref:'Salmos 37:5'},
+    {text:'O amor é paciente, o amor é bondoso.', ref:'1 Coríntios 13:4'},
+    {text:'A alegria do Senhor é a vossa força.', ref:'Neemias 8:10'},
+    {text:'Confia no Senhor de todo o teu coração.', ref:'Provérbios 3:5'},
+    {text:'Não temas, porque eu sou contigo.', ref:'Isaías 41:10'},
+    {text:'Tudo tem o seu tempo determinado.', ref:'Eclesiastes 3:1'},
+    {text:'O Senhor é a minha luz e a minha salvação.', ref:'Salmos 27:1'},
+    {text:'Em tudo dai graças.', ref:'1 Tessalonicenses 5:18'},
+    {text:'Aquele que habita no esconderijo do Altíssimo descansará à sombra do Onipotente.', ref:'Salmos 91:1'},
+    {text:'Direi do Senhor: Ele é o meu Deus, o meu refúgio e a minha fortaleza.', ref:'Salmos 91:2'},
+    {text:'Ele te cobrirá com as suas penas, e debaixo das suas asas estarás seguro.', ref:'Salmos 91:4'},
+    {text:'Mil cairão ao teu lado, e dez mil à tua direita, mas tu não serás atingido.', ref:'Salmos 91:7'},
+    {text:'Porque aos seus anjos dará ordem a teu respeito, para te guardarem em todos os teus caminhos.', ref:'Salmos 91:11'},
+    {text:'Eu o livrarei e o colocarei em segurança, porque conhece o meu nome.', ref:'Salmos 91:14'},
+    {text:'Estarei com ele na angústia; eu o livrarei e o honrarei.', ref:'Salmos 91:15'},
+    {text:'Eu o saciarei com longevidade e lhe mostrarei a minha salvação.', ref:'Salmos 91:16'}
+  ];
+  let verseIndex = 0;
+  function showVerse(){
+    const verse = bibleVerses[verseIndex];
+    $('verseText').textContent = '“' + verse.text + '”';
+    $('verseRef').textContent = verse.ref;
+    verseIndex = (verseIndex + 1) % bibleVerses.length;
+  }
+  showVerse();
+  setInterval(() => { if (!document.hidden) showVerse(); }, 15000);
+  document.addEventListener('visibilitychange', () => {
+    document.body.classList.toggle('page-hidden', document.hidden);
+    if (!document.hidden) {
+      updateClock();
+      updateCountdown();
+      loadStatus();
+      loadQueue();
+    }
+  });
+
+  // Formata automaticamente cada palavra com inicial maiúscula nos campos de nome.
+  function capitalizeNameWords(value) {
+    return String(value || '').toLocaleLowerCase('pt-BR')
+      .replace(/(^|[\s'-])(\p{L})/gu, (_, separator, letter) => separator + letter.toLocaleUpperCase('pt-BR'));
+  }
+
+  // Memoriza o nome ZAP somente neste navegador/aparelho, após entrada confirmada.
+  const zapDeviceNameKey = 'pelada_zap_device_name_v1';
+  try {
+    const savedZapDeviceName = localStorage.getItem(zapDeviceNameKey) || '';
+    if (savedZapDeviceName && $('playerName') && !$('playerName').value) $('playerName').value = savedZapDeviceName;
+  } catch (storageError) { console.warn('Não foi possível recuperar o nome salvo neste aparelho:', storageError); }
+
+  // Identificação única de participante convidado.
+  $('playerName').addEventListener('input', () => {
+    const playerInput = $('playerName');
+    const formattedPlayerName = capitalizeNameWords(playerInput.value);
+    if (playerInput.value !== formattedPlayerName) {
+      const cursor = playerInput.selectionStart;
+      playerInput.value = formattedPlayerName;
+      if (cursor !== null) playerInput.setSelectionRange(cursor, cursor);
+    }
+    const value = playerInput.value;
+    $('playerNameWrap').classList.toggle('is-typing', Boolean(value.trim()));
+    const complete = hasFirstAndLastName(value);
+    const status = $('playerNameStatus');
+    status.classList.toggle('valid', Boolean(value.trim()) && complete);
+    status.classList.toggle('invalid', Boolean(value.trim()) && !complete);
+    status.textContent = !value.trim() ? '' : (complete ? '✓' : '…');
+    status.setAttribute('aria-label', !value.trim() ? 'Digite nome e sobrenome' : (complete ? 'Nome completo reconhecido' : 'Continue digitando o sobrenome'));
+    $('playerName').setAttribute('aria-invalid', 'false');
+    // A validação definitiva acontece ao tocar em Entrar na Fila.
+    $('playerName').setCustomValidity('');
+  });
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+    }[char]));
+  }
+
+  const ADM_CANONICAL_NAMES = new Map(); // Não existem mais privilégios ou identificação ADM.
+
+  // Autocomplete: sugere nomes cadastrados após as três primeiras letras.
+  const playerNameCatalog = new Map();
+  function firstThreeLetters(value) {
+    return normalizePersonName(value).replace(/[^\p{L}]/gu, '').slice(0, 3);
+  }
+  function updateNameSuggestions(inputId, datalistId, catalog) {
+    const input = $(inputId);
+    const datalist = $(datalistId);
+    const prefix = firstThreeLetters(input.value);
+    datalist.replaceChildren();
+    if (prefix.length < 3) return;
+    const matches = [...catalog.values()]
+      .filter(name => firstThreeLetters(name) === prefix)
+      .sort((a, b) => a.localeCompare(b, 'pt-BR'))
+      .slice(0, 12);
+    matches.forEach(name => {
+      const option = document.createElement('option');
+      option.value = name;
+      datalist.appendChild(option);
+    });
+  }
+  function updatePlayerSuggestions() {
+    updateNameSuggestions('playerName', 'playerNameSuggestions', playerNameCatalog);
+  }
+  $('playerName').addEventListener('input', updatePlayerSuggestions);
+  async function loadPlayerNameCatalog() {
+    try {
+      const {data, error} = await db.from('pelada_players').select('name').order('name').limit(1000);
+      if (error) throw error;
+      (data || []).forEach(row => {
+        if (row.name) playerNameCatalog.set(normalizePersonName(row.name), row.name);
+      });
+      updatePlayerSuggestions();
+    } catch (error) {
+      console.warn('Não foi possível carregar as sugestões de jogadores:', error);
+    }
+  }
+
+  function hasFirstAndLastName(value) {
+    const parts = String(value || '').trim().split(/\s+/).filter(Boolean);
+    if (parts.length < 2) return false;
+    const firstNameLetters = (parts[0].match(/[\p{L}]/gu) || []).length;
+    const surnameLetters = (parts[parts.length - 1].match(/[\p{L}]/gu) || []).length;
+    return firstNameLetters >= 1 && surnameLetters >= 1;
+  }
+
+  // Exige inicial maiúscula no primeiro nome e no sobrenome.
+  function hasCapitalizedNameInitials(value) {
+    const parts = String(value || '').trim().split(/\s+/).filter(Boolean);
+    if (parts.length < 2) return false;
+    return /^\p{Lu}/u.test(parts[0]) && /^\p{Lu}/u.test(parts[parts.length - 1]);
+  }
+
+  function isValidFullName(value) {
+    return hasFirstAndLastName(value) && hasCapitalizedNameInitials(value);
+  }
+
+  function normalizePersonName(value) {
+    return String(value || '').trim().replace(/\s+ADM$/i, '')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLocaleLowerCase('pt-BR').replace(/\s+/g, ' ');
+  }
+
+  function isAdm(playerName) {
+    return ADM_CANONICAL_NAMES.has(normalizePersonName(playerName));
+  }
+
+  function displayPlayerName(playerName) {
+    const normalized = normalizePersonName(playerName);
+    return ADM_CANONICAL_NAMES.get(normalized) || playerName || 'Jogador';
+  }
+
+  // Os códigos individuais dos ADMs são validados exclusivamente no servidor Supabase.
+
+  // Reconhece o nome e exibe a validação de ADM somente quando essa área é selecionada.
+  $('playerName').addEventListener('input', () => {
+    const input = $('playerName');
+    const formatted = capitalizeNameWords(input.value);
+    if (input.value !== formatted) {
+      const cursor = input.selectionStart;
+      input.value = formatted;
+      if (cursor !== null) input.setSelectionRange(cursor, cursor);
+    }
+    const typedName = input.value.trim();
+    const typedAdm = Boolean(typedName && isAdm(typedName));
+    if (typedAdm) $('entryCategory').value = 'ADM';
+    else if ($('entryCategory').value === 'ADM') $('entryCategory').value = 'ZAP';
+    input.setCustomValidity('');
+    $('entryCategory').value = 'Convidado';
+  updateEntryCategoryEffect();
+  });
+
+  function getGuestOwnerToken() {
+    let token = localStorage.getItem('pelada_guest_owner_token_v1') || '';
+    if (!/^[a-f0-9-]{32,64}$/i.test(token)) {
+      token = crypto.randomUUID ? crypto.randomUUID().replace(/-/g, '') :
+        Array.from(crypto.getRandomValues(new Uint8Array(24)), b => b.toString(16).padStart(2, '0')).join('');
+      localStorage.setItem('pelada_guest_owner_token_v1', token);
+    }
+    ownerToken = token;
+    return token;
+  }
+
+  async function addPlayerToQueue(name, goalkeeper = false, category = 'ZAP', actorName = '') {
+    const response = await fetch(`${SUPABASE_URL}/functions/v1/pelada-adm-entry`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`},
+      body: JSON.stringify({
+        action:'public-entry', server_id:'servidor-01', name,
+        is_goalkeeper:goalkeeper, entry_category:category, owner_token:ownerToken,
+        actor_name: actorName || undefined
+      })
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(payload.error || 'Não foi possível adicionar à fila.');
+    return payload;
+  }
+
+  async function refreshOwnedEntries() {
+    const select = $('removeQueueSelect');
+    const selected = select.value;
+    const current = Array.isArray(players) ? players : [];
+    const allowedRows = current;
+    const permission = $('removeQueuePermission');
+    if (permission) {
+      permission.textContent = `Retirada pública: qualquer pessoa pode retirar qualquer nome da fila. Todas as retiradas ficam registradas no histórico. ${allowedRows.length} pessoa(s) disponível(is).`;
+    }
+    select.innerHTML = '<option value="">Selecione um nome para retirar...</option>' + allowedRows.map(row => {
+      const personName = displayPlayerName(row.player?.name || 'Participante');
+      const category = String(row.player?.entry_category || (row.is_guest ? 'Convidado' : 'ZAP'));
+      const isAdmPlayer = false;
+      const suffix = isAdmPlayer ? ' — ADM' : row.is_guest || category === 'Convidado' ? ' — CONVIDADO' : row.is_goalkeeper ? ' — GOLEIRO' : '';
+      return `<option value="${escapeHtml(row.id)}" data-name="${escapeHtml(personName)}">${escapeHtml(personName + suffix)}</option>`;
+    }).join('');
+    if (allowedRows.some(row => String(row.id) === selected)) select.value = selected;
+    $('removeQueueBtn').disabled = !select.value;
+    if (!allowedRows.length) {
+      select.innerHTML = '<option value="">A fila está vazia</option>';
+      $('removeQueueBtn').disabled = true;
+    }
+  }
+  async function loadRemovalHistory() {
+    const container = $('removalHistoryList');
+    if (!container) return;
+    const call = async action => {
+      const response = await fetch(SUPABASE_URL + '/functions/v1/pelada-adm-entry', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer ' + SUPABASE_KEY},
+        body: JSON.stringify({action,server_id:'servidor-01'})
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || 'Não foi possível carregar a movimentação.');
+      return payload;
+    };
+    try {
+      const [removals, registrations] = await Promise.all([call('list-removal-logs'), call('list-name-activity')]);
+      const events = [];
+      (registrations.records || []).forEach(record => {
+        const requestedAt = record.requested_at ? new Date(record.requested_at).getTime() : 0;
+        const category = 'CONVIDADO';
+        events.push({time:(record.decided_at ? new Date(record.decided_at).getTime() : requestedAt),
+          html:'<strong>Nome Registrado:</strong> ' + escapeHtml(record.display_name) + ' (' + category + ')',
+          stamp:record.decided_at || record.requested_at});
+      });
+      (registrations.movements || []).forEach(movement => {
+        const time = movement.occurred_at ? new Date(movement.occurred_at).getTime() : 0;
+        const category = movement.entry_category === 'Convidado' ? 'CONVIDADO' : movement.entry_category === 'ADM' ? 'ADM' : 'ZAP';
+        const actorCategory = movement.actor_category === 'Convidado' ? 'CONVIDADO' : '';
+        let description;
+        if (movement.event_type === 'entry_denied') {
+          description = '<strong>Entrada Recusada:</strong> ' + escapeHtml(movement.person_name || 'Participante');
+        } else if (movement.entry_category === 'Convidado' && actorCategory && movement.actor_name) {
+          description = '<strong>' + escapeHtml(movement.actor_name) + ' colocou o convidado ' +
+            escapeHtml(movement.person_name || 'Participante') + ' na fila</strong> (' + actorCategory + ')';
+        } else if (movement.entry_category === 'Convidado') {
+          description = '<strong>Convidado entrou na fila:</strong> ' + escapeHtml(movement.person_name || 'Participante');
+        } else {
+          description = '<strong>Entrada do próprio participante:</strong> ' + escapeHtml(movement.person_name || 'Participante') +
+            ' (' + category + ')';
+        }
+        events.push({time,html:description,stamp:movement.occurred_at});
+      });
+      (removals.logs || []).forEach(log => {
+        const time = log.removed_at ? new Date(log.removed_at).getTime() : 0;
+        const actorCategory = 'PÚBLICO';
+        events.push({time,html:'<strong>' + escapeHtml(log.admin_name || 'Responsável') + ' retirou ' + escapeHtml(log.player_name || 'Participante') + ' da fila</strong> (' + actorCategory + ')',stamp:log.removed_at});
+      });
+      events.sort((a,b)=>b.time-a.time);
+      if (!events.length) { container.innerHTML = '<div class="empty">Nenhuma movimentação registrada ainda.</div>'; return; }
+      container.innerHTML = events.slice(0,150).map(event => {
+        const whenText = event.stamp ? new Date(event.stamp).toLocaleString('pt-BR',{timeZone:'America/Fortaleza',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}) : '';
+        return '<div class="removal-history-item">' + event.html + '<time>' + escapeHtml(whenText) + '</time></div>';
+      }).join('');
+    } catch (error) {
+      container.innerHTML = '<div class="empty">Movimentação temporariamente indisponível.</div>';
+      console.warn('Falha ao carregar movimentações:', error);
+    }
+  }
+  function showConnectionError(message) {
+    $('statusNotice').style.display = 'block';
+    $('statusNotice').className = 'notice closed';
+    $('statusNotice').textContent = message;
+  }
+
+  async function fetchStatus() {
+    try {
+      const {data, error} = await db.rpc('pelada_queue_status', {p_server_id:'servidor-01'});
+      if (error) throw error;
+      const status = Array.isArray(data) ? data[0] : data;
+      if (!status) throw new Error('O servidor não retornou o status da lista.');
+      const authoritativeTime = Date.parse(status.server_time || '');
+      if (Number.isFinite(authoritativeTime)) serverClockOffsetMs = authoritativeTime - Date.now();
+      isOpen = !!status.is_open;
+      const count = Number(status.player_count || 0);
+      const keepers = Number(status.goalkeeper_count || 0);
+      $('count').textContent = String(count);
+      $('keepers').textContent = keepers;
+      $('statusNotice').style.display = isOpen ? 'block' : 'none';
+      $('statusNotice').className = 'notice status-banner good';
+      $('statusNotice').textContent = '🟢 LISTA ABERTA PARA INSCRIÇÃO.';
+      $('headlineStatus').textContent = !isOpen ? 'LISTA FECHADA PARA MANUTENÇÃO' : 'LISTA ABERTA PARA INSCRIÇÃO';
+      $('headlineStatus').style.color = !isOpen ? '#ffaaaa' : '#8af0ba';
+      $('joinBtn').disabled = !isOpen;
+      updateCountdown();
+    } catch (error) {
+      showConnectionError('Não foi possível consultar o status da lista. Toque em “Atualizar lista” e confira sua conexão.');
+      console.error('Erro no status Supabase:', error);
+    }
+  }
+
+  let statusLoadPromise = null;
+  function loadStatus() {
+    if (statusLoadPromise) return statusLoadPromise;
+    statusLoadPromise = fetchStatus().finally(() => { statusLoadPromise = null; });
+    return statusLoadPromise;
+  }
+
+  const approvedZapRegistrationDates = new Map();
+  const accumulatedPointLevels = new Map();
+  async function refreshApprovedZapLevels() {
+    try {
+      const response = await fetch(SUPABASE_URL + '/functions/v1/pelada-adm-entry', {
+        method:'POST',
+        headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer ' + SUPABASE_KEY},
+        body:JSON.stringify({action:'list-name-activity',server_id:'servidor-01'})
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || 'Não foi possível consultar os cadastros aprovados.');
+      approvedZapRegistrationDates.clear();
+      (payload.records || []).forEach(record => {
+        if (record.status !== 'approved' || record.entry_category !== 'ZAP' || !record.requested_at) return;
+        approvedZapRegistrationDates.set(normalizePersonName(record.display_name), {
+          requestedAt: record.requested_at,
+          absenceDays: Number(record.level_absence_days || 0),
+          adminLevelOverride: Number.isInteger(Number(record.admin_level_override)) && Number(record.admin_level_override) >= 1 && Number(record.admin_level_override) <= 100
+            ? Number(record.admin_level_override) : null,
+          adminLevelUpdatedAt: record.admin_level_updated_at || null,
+          adminLevelUpdatedBy: record.admin_level_updated_by || null
+        });
+      });
+      const pointsResponse = await fetch(SUPABASE_URL + '/rest/v1/rpc/pelada_level_points_public', {
+        method:'POST',
+        headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer ' + SUPABASE_KEY},
+        body:'{}'
+      });
+      const pointsRows = await pointsResponse.json().catch(() => []);
+      if (pointsResponse.ok && Array.isArray(pointsRows)) {
+        accumulatedPointLevels.clear();
+        pointsRows.forEach(row => accumulatedPointLevels.set(row.normalized_name, Number(row.points_levels) || 0));
+      }
+    } catch (error) {
+      console.warn('Níveis dos participantes temporariamente indisponíveis:', error);
+    }
+  }
+
+  function getGuestLevel(createdAt) {
+    if (!createdAt) return 1;
+    const registered = new Date(createdAt);
+    if (Number.isNaN(registered.getTime())) return 1;
+    const parts = date => {
+      const values = new Intl.DateTimeFormat('en-US', {timeZone:'America/Fortaleza',year:'numeric',month:'numeric'}).formatToParts(date);
+      return {year:Number(values.find(part=>part.type==='year')?.value),month:Number(values.find(part=>part.type==='month')?.value)};
+    };
+    const start = parts(registered), current = parts(new Date());
+    const monthlyLevel = Math.max(1, Math.min(100, (current.year-start.year)*12 + current.month-start.month + 1));
+    return monthlyLevel;
+  }
+
+  function getApprovedZapLevel(playerName, promotionReductionDays = 0, fallbackCreatedAt = null) {
+    const progress = approvedZapRegistrationDates.get(normalizePersonName(playerName));
+    // Quem já está na fila é considerado aprovado para exibição do nível.
+    // Se não houver cadastro auxiliar aprovado, usa a data de criação do jogador.
+    const requestedAt = progress?.requestedAt || fallbackCreatedAt;
+    if (!requestedAt) return null;
+    // Um nível definido manualmente pelo ADM tem prioridade sobre a progressão automática.
+    const pointsBonus = accumulatedPointLevels.get(normalizePersonName(playerName)) || 0;
+    if (Number.isInteger(progress?.adminLevelOverride) && progress.adminLevelOverride >= 1 && progress.adminLevelOverride <= 100) {
+      return Math.min(100, progress.adminLevelOverride + pointsBonus);
+    }
+    const registered = new Date(requestedAt);
+    if (Number.isNaN(registered.getTime())) return null;
+    const absenceDays = Number(progress?.absenceDays || 0);
+    registered.setTime(registered.getTime() + (absenceDays - Math.max(0, Number(promotionReductionDays) || 0)) * 86400000);
+    const now = new Date();
+    const dateParts = date => {
+      const parts = new Intl.DateTimeFormat('en-US', {timeZone:'America/Fortaleza',year:'numeric',month:'numeric'}).formatToParts(date);
+      return {year:Number(parts.find(part => part.type === 'year')?.value),month:Number(parts.find(part => part.type === 'month')?.value)};
+    };
+    const start = dateParts(registered);
+    const current = dateParts(now);
+    return Math.min(100, Math.max(1, (current.year - start.year) * 12 + current.month - start.month + 1) + pointsBonus);
+  }
+
+  // Paleta oficial atualizada dos níveis do Site Pelada.
+  function getLevelPalette(level) {
+    if (!Number.isInteger(level) || level < 1 || level > 100) return null;
+    if (level === 100) return {name:'#eaf2ff',badge:'transparent',border:'#c0cce0',glow:'rgba(220,230,245,.95)',tier:'level-tier-100'};
+    const stripedBadge = (base, line, count) => {
+      const stops = [];
+      for (let i = 0; i < count; i++) {
+        const center = ((i + 1) / (count + 1)) * 100;
+        const half = 1.3;
+        stops.push(base + ' ' + Math.max(0, center - half).toFixed(2) + '%');
+        stops.push(line + ' ' + center.toFixed(2) + '%');
+        stops.push(line + ' ' + (center + half).toFixed(2) + '%');
+      }
+      return 'linear-gradient(90deg,' + base + ' 0%,' + stops.join(',') + ',' + base + ' 100%)';
+    };
+    const tiers = [
+      {min:1,max:5,name:'#ffffff',badge:'#f5f7fa',border:'#ffffff',glow:'rgba(255,255,255,.45)',tier:'level-tier-white'},
+      {min:6,max:6,name:'#ffffff',badge:stripedBadge('#f5f7fa','#111827',1),border:'#ffffff',glow:'rgba(255,255,255,.45)',tier:'level-tier-white'},
+      {min:7,max:7,name:'#ffffff',badge:stripedBadge('#f5f7fa','#111827',2),border:'#ffffff',glow:'rgba(255,255,255,.45)',tier:'level-tier-white'},
+      {min:8,max:8,name:'#ffffff',badge:stripedBadge('#f5f7fa','#111827',3),border:'#ffffff',glow:'rgba(255,255,255,.45)',tier:'level-tier-white'},
+      {min:9,max:9,name:'#ffffff',badge:stripedBadge('#f5f7fa','#111827',4),border:'#ffffff',glow:'rgba(255,255,255,.45)',tier:'level-tier-white'},
+      {min:10,max:15,name:'#bfc5ce',badge:'#737b86',border:'#c5cbd4',glow:'rgba(190,198,210,.35)',tier:'level-tier-gray'},
+      {min:16,max:16,name:'#bfc5ce',badge:stripedBadge('#737b86','#ffffff',1),border:'#c5cbd4',glow:'rgba(190,198,210,.35)',tier:'level-tier-gray'},
+      {min:17,max:17,name:'#bfc5ce',badge:stripedBadge('#737b86','#ffffff',2),border:'#c5cbd4',glow:'rgba(190,198,210,.35)',tier:'level-tier-gray'},
+      {min:18,max:18,name:'#bfc5ce',badge:stripedBadge('#737b86','#ffffff',3),border:'#c5cbd4',glow:'rgba(190,198,210,.35)',tier:'level-tier-gray'},
+      {min:19,max:19,name:'#bfc5ce',badge:stripedBadge('#737b86','#ffffff',4),border:'#c5cbd4',glow:'rgba(190,198,210,.35)',tier:'level-tier-gray'},
+      {min:20,max:25,name:'#45a6ff',badge:'#075db5',border:'#45a6ff',glow:'rgba(40,145,255,.5)',tier:'level-tier-blue'},
+      {min:26,max:26,name:'#45a6ff',badge:stripedBadge('#075db5','#ffffff',1),border:'#45a6ff',glow:'rgba(40,145,255,.5)',tier:'level-tier-blue'},
+      {min:27,max:27,name:'#45a6ff',badge:stripedBadge('#075db5','#ffffff',2),border:'#45a6ff',glow:'rgba(40,145,255,.5)',tier:'level-tier-blue'},
+      {min:28,max:28,name:'#45a6ff',badge:stripedBadge('#075db5','#ffffff',3),border:'#45a6ff',glow:'rgba(40,145,255,.5)',tier:'level-tier-blue'},
+      {min:29,max:29,name:'#45a6ff',badge:stripedBadge('#075db5','#ffffff',4),border:'#45a6ff',glow:'rgba(40,145,255,.5)',tier:'level-tier-blue'},
+      {min:30,max:35,name:'#ffe45c',badge:'#d5a900',border:'#ffe45c',glow:'rgba(255,220,55,.45)',tier:'level-tier-yellow'},
+      {min:36,max:36,name:'#ffe45c',badge:stripedBadge('#d5a900','#111827',1),border:'#ffe45c',glow:'rgba(255,220,55,.45)',tier:'level-tier-yellow'},
+      {min:37,max:37,name:'#ffe45c',badge:stripedBadge('#d5a900','#111827',2),border:'#ffe45c',glow:'rgba(255,220,55,.45)',tier:'level-tier-yellow'},
+      {min:38,max:38,name:'#ffe45c',badge:stripedBadge('#d5a900','#111827',3),border:'#ffe45c',glow:'rgba(255,220,55,.45)',tier:'level-tier-yellow'},
+      {min:39,max:39,name:'#ffe45c',badge:stripedBadge('#d5a900','#111827',4),border:'#ffe45c',glow:'rgba(255,220,55,.45)',tier:'level-tier-yellow'},
+      {min:40,max:45,name:'#ff9b43',badge:'#b84d08',border:'#ff9b43',glow:'rgba(255,125,40,.45)',tier:'level-tier-orange'},
+      {min:46,max:46,name:'#ff9b43',badge:stripedBadge('#b84d08','#111827',1),border:'#ff9b43',glow:'rgba(255,125,40,.45)',tier:'level-tier-orange'},
+      {min:47,max:47,name:'#ff9b43',badge:stripedBadge('#b84d08','#111827',2),border:'#ff9b43',glow:'rgba(255,125,40,.45)',tier:'level-tier-orange'},
+      {min:48,max:48,name:'#ff9b43',badge:stripedBadge('#b84d08','#111827',3),border:'#ff9b43',glow:'rgba(255,125,40,.45)',tier:'level-tier-orange'},
+      {min:49,max:49,name:'#ff9b43',badge:stripedBadge('#b84d08','#111827',4),border:'#ff9b43',glow:'rgba(255,125,40,.45)',tier:'level-tier-orange'},
+      {min:50,max:55,name:'#5be28a',badge:'#087b3c',border:'#5be28a',glow:'rgba(45,220,115,.45)',tier:'level-tier-green'},
+      {min:56,max:59,name:'#5be28a',badge:'#087b3c',border:'#cd7f32',glow:'rgba(205,127,50,.98)',tier:'level-tier-bronze'},
+      {min:60,max:65,name:'#c58aff',badge:'#6324a5',border:'#c58aff',glow:'rgba(175,100,255,.5)',tier:'level-tier-purple'},
+      {min:66,max:69,name:'#c58aff',badge:'#6324a5',border:'#cd7f32',glow:'rgba(205,127,50,.98)',tier:'level-tier-bronze'},
+      {min:70,max:75,name:'#d2a078',badge:'#55321f',border:'#cd7f32',glow:'rgba(205,127,50,.98)',tier:'level-tier-bronze'},
+      {min:76,max:79,name:'#d2a078',badge:'#55321f',border:'#cd7f32',glow:'rgba(205,127,50,.98)',tier:'level-tier-bronze'},
+      {min:80,max:85,name:'#f2f4f7',badge:'#090b10',border:'#c0c0c0',glow:'rgba(220,225,235,.98)',tier:'level-tier-silver'},
+      {min:86,max:89,name:'#f2f4f7',badge:'#090b10',border:'#c0c0c0',glow:'rgba(220,225,235,.98)',tier:'level-tier-silver'},
+      {min:90,max:95,name:'#ffffff',badge:'#b51220',border:'#ffd700',glow:'rgba(255,215,0,.98)',tier:'level-tier-gold'},
+      {min:96,max:99,name:'#ffffff',badge:'linear-gradient(110deg,#ef3340 0%,#ff9f1c 18%,#ffe45c 36%,#35c46a 54%,#168bff 72%,#8b4de8 90%,#ef3340 100%)',border:'#ffd700',glow:'rgba(255,215,0,.98)',tier:'level-tier-gold'}
+    ];
+    const tier = tiers.find(item => level >= item.min && level <= item.max);
+    return tier ? {...tier} : null;
+  }
+
+  function getLevelNameStyle(level) {
+    const palette = getLevelPalette(level);
+    if (!palette) return 'color:#c4d0df;text-shadow:none';
+    return 'color:' + palette.name + ';text-shadow:0 0 8px ' + palette.name + '66';
+  }
+
+  function getLevelBadgeHtml(level) {
+    const palette = getLevelPalette(level);
+    if (!palette) return '';
+    if (level === 100) {
+      return '';
+    }
+    return '<span class="queue-level-badge ' + palette.tier + '" style="--level-bg:' + palette.badge + ';--level-border:' + palette.border + ';--level-glow:' + palette.glow + '" title="Nível do participante: tempo de cadastro e critérios de promoção">Nível ' + level + '</span>';
+  }
+
+  async function fetchQueue() {
+    try {
+      const pageSize = 1000;
+      const allPlayers = [];
+      for (let from = 0; ; from += pageSize) {
+        // Consulta a fila e os cadastros em duas etapas para não depender
+        // do relacionamento/FK aninhado do PostgREST, que pode falhar no navegador.
+        const {data: queuePage, error: queuePageError} = await db.from('pelada_queue')
+          .select('id,player_id,queue_order,is_goalkeeper,is_guest,arrived_at')
+          .eq('server_id', 'servidor-01')
+          .order('queue_order', {ascending:true})
+          .order('arrived_at', {ascending:true})
+          .range(from, from + pageSize - 1);
+        if (queuePageError) throw queuePageError;
+        const page = queuePage || [];
+        const playerIds = [...new Set(page.map(row => row.player_id).filter(Boolean))];
+        let people = [];
+        if (playerIds.length) {
+          const {data: peoplePage, error: peopleError} = await db.from('pelada_players')
+            .select('id,name,entry_category,created_at')
+            .eq('server_id', 'servidor-01')
+            .in('id', playerIds);
+          if (peopleError) throw peopleError;
+          people = peoplePage || [];
+        }
+        const peopleById = new Map(people.map(person => [person.id, person]));
+        allPlayers.push(...page.map(row => ({...row, player:peopleById.get(row.player_id) || null})));
+        if (page.length < pageSize) break;
+      }
+      players = allPlayers;
+      window.PELADA_TEAM_QUEUE = players;
+      // A consulta auxiliar dos níveis nunca pode impedir a exibição da fila principal.
+      try { await refreshApprovedZapLevels(); } catch (levelError) { console.warn('Níveis temporariamente indisponíveis; mantendo os nomes visíveis:', levelError); }
+      players.forEach(item => {
+        const playerName = item.player?.name;
+        if (playerName) playerNameCatalog.set(normalizePersonName(playerName), playerName);
+      });
+      updatePlayerSuggestions();
+      const linePlayers = players.filter(player => !player.is_goalkeeper);
+      const goalkeeperPlayers = players.filter(player => player.is_goalkeeper);
+      const renderPlayer = (player, index, showKeeperTag = false) => {
+        const category = 'Convidado';
+        const adminPlayer = false;
+        const promotionReductionDays = 0;
+        const zapLevel = getGuestLevel(player.player?.created_at);
+        const nameClass = 'guest-name';
+        const nameStyle = ' style="' + getLevelNameStyle(zapLevel) + '"';
+        return `
+        <div class="person">
+          <div class="left">
+            <div class="num ${adminPlayer ? 'adm-position-num' : ''}">${index + 1}</div>
+            <div>
+              <span class="name ${nameClass}"${nameStyle}>${escapeHtml(displayPlayerName(player.player?.name))}</span>
+              ${!adminPlayer ? getLevelBadgeHtml(zapLevel) : ''}
+              
+              <span class="queue-category-tag guest-tag">CONVIDADO</span>
+              ${showKeeperTag ? '<span class="tag">🧤 GOLEIRO</span>' : ''}
+              <div class="muted">${new Intl.DateTimeFormat('pt-BR', {timeZone:'America/Fortaleza', day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit'}).format(new Date(player.arrived_at))} • entrada na lista</div>
+            </div>
+          </div>
+        </div>`;
+      };
+      $('queue').innerHTML = linePlayers.length ? linePlayers.map((player, index) => renderPlayer(player, index)).join('') : '<div class="empty">Nenhum jogador de linha na fila.</div>';
+      $('goalkeeperQueue').innerHTML = goalkeeperPlayers.length ? goalkeeperPlayers.map((player, index) => renderPlayer(player, index, true)).join('') : '<div class="empty">Nenhum goleiro na fila.</div>';
+      if ($('count')) $('count').textContent = String(players.length);
+      if ($('keepers')) $('keepers').textContent = String(goalkeeperPlayers.length);
+      const removeSelect = $('removeQueueSelect');
+      const selectedRemoveId = removeSelect.value;
+      removeSelect.innerHTML = '<option value="">Selecione um nome cadastrado...</option>' + players.map(player => {
+        const playerName = displayPlayerName(player.player?.name);
+        const isAdminPlayer = false;
+        const suffix = isAdminPlayer ? ' — ADM' : player.is_goalkeeper ? ' — GOLEIRO' : player.is_guest || player.player?.entry_category === 'Convidado' ? ' — CONVIDADO' : '';
+        return `<option value="${escapeHtml(player.id)}" data-name="${escapeHtml(playerName)}" >${escapeHtml(playerName + suffix)}</option>`;
+      }).join('');
+      // A lista pública já foi carregada e renderizada. Falhas apenas no painel
+      // auxiliar de remoção não podem apagar nem ocultar os nomes da fila.
+      try {
+        await refreshOwnedEntries();
+      } catch (ownedError) {
+        console.warn('Painel de remoção indisponível; mantendo a fila visível:', ownedError);
+      }
+    } catch (error) {
+      console.error('Erro na consulta principal da fila; tentando leitura separada:', error);
+      // Recuperação: evita depender do relacionamento aninhado do PostgREST.
+      try {
+        const {data: queueRows, error: queueError} = await db.from('pelada_queue')
+          .select('id,player_id,queue_order,is_goalkeeper,is_guest,arrived_at')
+          .eq('server_id','servidor-01')
+          .order('queue_order',{ascending:true})
+          .order('arrived_at',{ascending:true})
+          .order('id',{ascending:true});
+        if (queueError) throw queueError;
+        const ids = [...new Set((queueRows || []).map(row => row.player_id).filter(Boolean))];
+        let people = [];
+        if (ids.length) {
+          const {data, error: peopleError} = await db.from('pelada_players')
+            .select('id,name,entry_category,created_at')
+            .eq('server_id','servidor-01')
+            .in('id',ids);
+          if (peopleError) throw peopleError;
+          people = data || [];
+        }
+        const byId = new Map(people.map(person => [person.id,person]));
+        const recovered = (queueRows || []).map(row => ({...row,player:byId.get(row.player_id) || null}));
+        const line = recovered.filter(row => !row.is_goalkeeper);
+        const keepers = recovered.filter(row => row.is_goalkeeper);
+        const renderRecovered = (row,index,isKeeper) => {
+          const person = document.createElement('div');
+          person.className = 'person';
+          const left = document.createElement('div');
+          left.className = 'left';
+          const number = document.createElement('div');
+          number.className = 'num';
+          number.textContent = String(index + 1);
+          const details = document.createElement('div');
+          const name = document.createElement('span');
+          name.className = 'name guest-name';
+          name.textContent = row.player?.name || 'Participante';
+          const tag = document.createElement('span');
+          tag.className = 'queue-category-tag guest-tag';
+          tag.textContent = 'CONVIDADO';
+          details.append(name,tag);
+          if (isKeeper) {
+            const glove = document.createElement('span');
+            glove.className = 'tag';
+            glove.textContent = '🧤 GOLEIRO';
+            details.append(glove);
+          }
+          const stamp = document.createElement('div');
+          stamp.className = 'muted';
+          stamp.textContent = row.arrived_at
+            ? new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Fortaleza',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(row.arrived_at)) + ' • entrada na lista'
+            : 'Entrada na lista';
+          details.append(stamp);
+          left.append(number,details);
+          person.append(left);
+          return person;
+        };
+        $('queue').replaceChildren();
+        $('goalkeeperQueue').replaceChildren();
+        if (line.length) line.forEach((row,index) => $('queue').append(renderRecovered(row,index,false)));
+        else $('queue').innerHTML = '<div class="empty">Nenhum jogador de linha na fila.</div>';
+        if (keepers.length) keepers.forEach((row,index) => $('goalkeeperQueue').append(renderRecovered(row,index,true)));
+        else $('goalkeeperQueue').innerHTML = '<div class="empty">Nenhum goleiro na fila.</div>';
+        if ($('count')) $('count').textContent = String(recovered.length);
+        if ($('keepers')) $('keepers').textContent = String(keepers.length);
+        players = recovered;
+        window.PELADA_TEAM_QUEUE = players;
+        console.info('Fila recuperada pela consulta separada:', recovered.length);
+      } catch (recoveryError) {
+        console.error('Falha também na recuperação da fila:', recoveryError);
+        $('queue').innerHTML = '<div class="empty">Não foi possível consultar a fila agora. Os nomes continuam preservados no banco.</div>';
+      }
+    }
+  }
+
+  let queueLoadPromise = null;
+  let queueReloadPending = false;
+  async function loadQueue() {
+    if (queueLoadPromise) {
+      queueReloadPending = true;
+      return queueLoadPromise;
+    }
+    queueLoadPromise = (async () => {
+      do {
+        queueReloadPending = false;
+        await fetchQueue();
+      } while (queueReloadPending);
+    })();
+    try {
+      await queueLoadPromise;
+    } finally {
+      queueLoadPromise = null;
+    }
+  }
+
+  function updateEntryCategoryEffect() {
+    const category = $('entryCategory').value;
+    const panel = document.querySelector('.entry-grid .player-panel');
+    // A antiga área de convidados passa a usar o nome e a identidade verde de ENTRADA DO ZAP.
+    // O valor interno "Convidado" é preservado para manter as permissões e regras de convidados.
+    const effectClass = 'guest';
+    const title = $('entryPanelTitle');
+    if (title) title.textContent = '⚽ ENTRADA DE PARTICIPANTES';
+    $('entryCategory').classList.remove('category-group','category-adm','category-guest');
+    $('entryCategory').classList.add('category-' + effectClass);
+    if (panel) {
+      panel.classList.remove('entry-category-group','entry-category-adm','entry-category-guest');
+      panel.classList.add('entry-category-' + effectClass);
+    }
+  }
+  updateEntryCategoryEffect();
+  let approvedZapNames = [];
+  async function loadApprovedZapNames() {
+    try {
+      const response = await fetch(SUPABASE_URL + '/functions/v1/pelada-adm-entry', {
+        method:'POST',
+        headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer ' + SUPABASE_KEY},
+        body:JSON.stringify({action:'list-approved-zap-names',server_id:'servidor-01'})
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || 'Não foi possível carregar os nomes ZAP.');
+      approvedZapNames = Array.isArray(payload.names) ? payload.names : [];
+      // Revalida a autorização pelo cadastro aprovado no servidor, sem depender
+      // apenas da variável temporária da sessão do navegador.
+      const savedCategory = localStorage.getItem('pelada_online_visitor_category_v1') || '';
+      const ownApprovedZap = savedCategory === 'ZAP' && Boolean(visitorName && ownerToken) &&
+        approvedZapNames.some(item => normalizePersonName(item.display_name) === normalizePersonName(visitorName));
+      if (ownApprovedZap) {
+        window.PELADA_REGISTRATION_APPROVED = true;
+        if ($('entryCategory').value === 'Convidado') $('entryCategory').value = 'ZAP';
+      }
+      updateSavedVisitorEntry();
+      const select = $('savedVisitorSelect');
+      const matchedApprovedName = approvedZapNames.find(item =>
+        normalizePersonName(item.display_name) === normalizePersonName(visitorName)
+      )?.display_name;
+      if (matchedApprovedName) select.value = matchedApprovedName;
+    } catch (error) {
+      console.warn('Falha ao carregar nomes ZAP aprovados:', error);
+    }
+  }
+  function updateSavedVisitorEntry() {
+    $('entryCategory').value = 'Convidado';
+    $('admNameSelect').style.display = 'none';
+    $('savedVisitorSelect').style.display = 'none';
+    $('playerNameWrap').style.display = 'block';
+    $('playerName').required = true;
+    $('playerName').placeholder = 'Digite seu nome e sobrenome';
+    const savedDeviceName = localStorage.getItem('pelada_zap_device_name_v1') || '';
+    if (savedDeviceName && !$('playerName').value) $('playerName').value = savedDeviceName;
+    const personalNamePanel = document.querySelector('.personal-name-panel');
+    if (personalNamePanel) personalNamePanel.style.display = 'none';
+    updateEntryCategoryEffect();
+  }
+  async function submitNameRegistrationRequest(name, category, token) {
+    const status = document.getElementById('registrationApprovalStatus');
+    if (category === 'Convidado') { status.textContent = 'Convidados entram diretamente com nome completo, sem cadastro ou aprovação.'; return; }
+    status.textContent = category === 'ZAP' ? 'Adicionando seu nome à fila...' : 'Registrando seu nome ADM...';
+    try {
+      const response = await fetch(`${SUPABASE_URL}/functions/v1/pelada-adm-entry`, {
+        method:'POST',
+        headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`},
+        body:JSON.stringify(category === 'ZAP'
+          ? {action:'public-entry',server_id:'servidor-01',name,is_goalkeeper:false,entry_category:'Convidado'}
+          : {action:'request-name-registration',server_id:'servidor-01',name,entry_category:category,owner_token:token})
+      });
+      const payload = await response.json().catch(()=>({}));
+      if (!response.ok) throw new Error(payload.error || 'Não foi possível adicionar o nome à fila.');
+      window.PELADA_REGISTRATION_APPROVED = payload.status === 'approved' || payload.status === 'entered';
+      if (payload.status === 'pending') {
+        status.textContent = '⏳ Cadastro ZAP enviado. Aguarde a aprovação de um ADM para liberar seu acesso.';
+        const welcome = document.getElementById('welcomeMessage');
+        if (welcome) {
+          welcome.textContent = '⭐ Acesso atualizado: sua categoria atual é Convidado. As permissões de ZAP ficam suspensas até uma nova aprovação de ADM.';
+          welcome.classList.remove('adm-welcome');
+          welcome.classList.add('guest-welcome');
+          welcome.hidden = false;
+        }
+        window.PELADA_REGISTRATION_APPROVED = false;
+        window.dispatchEvent(new CustomEvent('pelada:visitor-registration-pending'));
+        return;
+      }
+      if (payload.status !== 'approved' && payload.status !== 'entered') throw new Error('O cadastro ainda não foi aprovado.');
+      localStorage.setItem('pelada_online_visitor_category_v1', category);
+      if (typeof window.PELADA_RENDER_WELCOME === 'function') window.PELADA_RENDER_WELCOME(name, category);
+      status.textContent = category === 'ADM'
+        ? '✓ Nome registrado e aprovado! Seu acesso ADM está liberado.'
+        : '✓ Nome adicionado à fila automaticamente!';
+      window.dispatchEvent(new CustomEvent('pelada:visitor-registered'));
+    } catch (error) {
+      const message = error.message || 'verifique a conexão.';
+      status.textContent = 'Não foi possível enviar o pedido: ' + message;
+      window.dispatchEvent(new CustomEvent('pelada:visitor-registration-failed', {detail:{message}}));
+    }
+  }
+  window.addEventListener('pelada:visitor-registration-requested', event => {
+    const detail = event.detail || {};
+    submitNameRegistrationRequest(detail.name, detail.category, detail.token);
+  });
+  window.PELADA_REGISTRATION_HANDLER_READY = true;
+  if (window.PELADA_PENDING_REGISTRATION) {
+    const pending = window.PELADA_PENDING_REGISTRATION;
+    window.PELADA_PENDING_REGISTRATION = null;
+    submitNameRegistrationRequest(pending.name, pending.category, pending.token);
+  }
+  // Não reenviar cadastro ao abrir o site: isso atualizava a movimentação
+  // como "Nome Registrado" em toda visita. O envio ocorre somente por ação explícita.
+
+  updateEntryCategoryEffect();
+  updateSavedVisitorEntry();
+  loadApprovedZapNames();
+  $('entryCategory').addEventListener('change', () => {
+    updateEntryCategoryEffect();
+    updateSavedVisitorEntry();
+    $('admNameSelect').value = '';
+    $('savedVisitorSelect').value = '';
+    $('entryResult').textContent = '';
+  });
+  window.addEventListener('pelada:visitor-registered', () => {
+    const savedCategory = localStorage.getItem('pelada_online_visitor_category_v1') || 'ZAP';
+    $('entryCategory').value = savedCategory;
+    updateEntryCategoryEffect();
+    updateSavedVisitorEntry();
+    loadApprovedZapNames().then(() => { $('savedVisitorSelect').value = visitorName; });
+  });
+
+  $('joinForm').dataset.mainHandlerBound='true';
+  $('joinForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const name = $('playerName').value.trim().replace(/\s+/g, ' ');
+    const parts = name.split(/\s+/).filter(Boolean);
+    const result = $('entryResult');
+    if (name.length < 2 || name.length > 60 || !hasFirstAndLastName(name)) {
+      result.className = 'adm-result error';
+      result.textContent = 'Digite seu nome e sobrenome completos, usando letras.';
+      $('playerName').focus();
+      return;
+    }
+    const goalkeeper = $('role').value === 'true';
+    const selectedCategory = 'Convidado';
+    $('entryCategory').value = 'Convidado';
+    $('joinBtn').disabled = true;
+    try {
+      await addPlayerToQueue(name, goalkeeper, 'Convidado');
+      result.className = 'adm-result success';
+      result.textContent = '✓ ' + name + ' entrou na fila como convidado.';
+      try { localStorage.setItem(zapDeviceNameKey, name); } catch (storageError) { console.warn('Nome entrou, mas não pôde ser salvo neste aparelho:', storageError); }
+      $('playerName').value = name;
+      $('entryCategory').value = 'Convidado';
+      updateEntryCategoryEffect();
+      $('role').value = 'false';
+      $('playerNameStatus').textContent = '';
+      $('playerNameStatus').classList.remove('valid', 'invalid');
+      await Promise.all([loadQueue(), loadRemovalHistory()]);
+    } catch (error) {
+      result.className = 'adm-result error';
+      result.textContent = error.message || 'Não foi possível entrar na fila.';
+    } finally {
+      $('joinBtn').disabled = false;
+      await loadStatus();
+    }
+  });
+
+  $('removeQueueSelect').addEventListener('change', () => {
+    $('removeQueueBtn').disabled = !$('removeQueueSelect').value;
+    $('removeQueueResult').textContent = '';
+  });
+  $('removeQueueBtn').addEventListener('click', async () => {
+    const selectedId = $('removeQueueSelect').value;
+    const selectedOption = $('removeQueueSelect').selectedOptions[0];
+    const targetName = selectedOption?.dataset.name || '';
+    if (!selectedId || !targetName) {
+      $('removeQueueResult').className = 'adm-result error';
+      $('removeQueueResult').textContent = 'Selecione um nome que esteja na fila.';
+      return;
+    }
+    const button = $('removeQueueBtn');
+    button.disabled = true;
+    $('removeQueueResult').className = 'adm-result';
+    $('removeQueueResult').textContent = 'Retirando nome e registrando a movimentação...';
+    try {
+      const requestBody = {
+        action:'public-remove-any-entry',
+        server_id:'servidor-01',
+        queue_id:selectedId,
+        actor_name:'Público'
+      };
+      const response = await fetch(`${SUPABASE_URL}/functions/v1/pelada-adm-entry`, {
+        method:'POST',
+        headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`},
+        body:JSON.stringify(requestBody)
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || 'Não foi possível retirar o nome da fila.');
+      $('removeQueueResult').className = 'adm-result success';
+      $('removeQueueResult').textContent = `✓ ${payload.name || targetName} retirado por ${payload.actor || 'participante'}; movimentação registrada.`;
+      $('removeQueueSelect').value = '';
+      await Promise.all([loadQueue(), loadStatus(), loadRemovalHistory()]);
+    } catch (error) {
+      $('removeQueueResult').className = 'adm-result error';
+      $('removeQueueResult').textContent = error.message || 'Não foi possível retirar o nome da fila.';
+    } finally {
+      button.disabled = !$('removeQueueSelect').value;
+    }
+  });
+
+  async function zapAdminCall(action, extra = {}) {
+    const adminName = String(window.PELADA_VISITOR_NAME || '').trim();
+    const ownerToken = String(window.PELADA_OWNER_TOKEN || '');
+    const savedCategory = localStorage.getItem('pelada_online_visitor_category_v1') || '';
+    if (adminName.length < 2 || savedCategory !== 'ADM' || !/^[a-f0-9-]{32,64}$/i.test(ownerToken))
+      throw new Error('Registre seu nome como ADM neste aparelho antes de acessar esta área.');
+    const response = await fetch(SUPABASE_URL + '/functions/v1/pelada-adm-entry', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer ' + SUPABASE_KEY},
+      body:JSON.stringify({action,server_id:'servidor-01',name:adminName,owner_token:ownerToken,...extra})
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(payload.error || 'Não foi possível concluir a operação.');
+    return payload;
+  }
+  async function loadZapAdminAccess() {
+    const result = $('zapAdminResult');
+    const pendingList = $('zapPendingList');
+    result.textContent = 'Validando ADM e carregando cadastros...';
+    pendingList.replaceChildren();
+    try {
+      const data = await zapAdminCall('list-zap-access');
+      result.textContent = '✓ Acesso ADM confirmado: ' + data.admin;
+      const pendingTitle = document.createElement('div');
+      pendingTitle.className = 'zap-admin-section-title';
+      pendingTitle.textContent = 'AGUARDANDO APROVAÇÃO (' + (data.pending || []).length + ')';
+      pendingList.append(pendingTitle);
+      if (!(data.pending || []).length) {
+        const empty = document.createElement('div'); empty.className='muted'; empty.textContent='Nenhuma solicitação pendente.'; pendingList.append(empty);
+      }
+      (data.pending || []).forEach(item => {
+        const card = document.createElement('div'); card.className='zap-admin-card';
+        const name = document.createElement('strong'); name.textContent=item.display_name;
+        const date = document.createElement('small'); date.textContent='Solicitado em ' + (item.requested_at ? new Date(item.requested_at).toLocaleString('pt-BR') : 'data não informada');
+        const actions = document.createElement('div'); actions.className='zap-admin-actions';
+        const approve = document.createElement('button'); approve.type='button'; approve.textContent='✓ APROVAR';
+        approve.addEventListener('click', async () => {
+          approve.disabled=true;
+          try { await zapAdminCall('decide-zap-access',{target_name:item.display_name,decision:'approve'}); await loadZapAdminAccess(); }
+          catch(e){result.textContent=e.message;approve.disabled=false;}
+        });
+        const reject = document.createElement('button'); reject.type='button'; reject.className='reject'; reject.textContent='✕ RECUSAR';
+        reject.addEventListener('click', async () => {
+          reject.disabled=true;
+          try { await zapAdminCall('decide-zap-access',{target_name:item.display_name,decision:'reject'}); await loadZapAdminAccess(); }
+          catch(e){result.textContent=e.message;reject.disabled=false;}
+        });
+        actions.append(approve,reject); card.append(name,date,actions); pendingList.append(card);
+      });
+    } catch(error) {
+      result.textContent='Não foi possível carregar: ' + (error.message || 'erro desconhecido');
+    }
+  }
+  $('zapAdminLoad').addEventListener('click',loadZapAdminAccess);
+  $('zapAdminClose').addEventListener('click', () => {
+    $('zapAdminTools').hidden = true;
+    $('zapAdminReopen').hidden = false;
+  });
+  $('zapAdminReopen').addEventListener('click', () => {
+    $('zapAdminTools').hidden = false;
+    $('zapAdminReopen').hidden = true;
+  });
+  const zapAdminIdentity = $('zapAdminIdentity');
+  if (zapAdminIdentity) zapAdminIdentity.textContent = window.PELADA_VISITOR_NAME && localStorage.getItem('pelada_online_visitor_category_v1') === 'ADM'
+    ? 'ADM registrado neste aparelho: ' + window.PELADA_VISITOR_NAME
+    : 'Nenhum ADM registrado neste aparelho.';
+  $('refreshBtn').addEventListener('click', loadQueue);
+
+
+
+
+  // Exibe somente a data do próximo domingo no fuso oficial da pelada.
+  function updateSundayDates() {
+    const output = $('sundayDates');
+    if (!output) return;
+    const now = getSynchronizedNow();
+    const parts = new Intl.DateTimeFormat('en-US', {timeZone:'America/Fortaleza',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+    const part = type => Number(parts.find(item => item.type === type)?.value);
+    const today = new Date(Date.UTC(part('year'), part('month') - 1, part('day')));
+    const weekday = today.getUTCDay();
+    const daysUntilSunday = weekday === 0 ? 7 : 7 - weekday;
+    today.setUTCDate(today.getUTCDate() + daysUntilSunday);
+    output.textContent = 'PRÓXIMO DOMINGO: ' + new Intl.DateTimeFormat('pt-BR', {timeZone:'UTC',day:'2-digit',month:'2-digit',year:'numeric'}).format(today);
+  }
+  updateSundayDates();
+  setInterval(updateSundayDates, 60000);
+
+  function buildQueueCopyText() {
+    const linePlayers = players.filter(player => !player.is_goalkeeper);
+    const goalkeeperPlayers = players.filter(player => player.is_goalkeeper);
+    const nameOf = player => displayPlayerName(player.player?.name).trim();
+    return [...linePlayers, ...goalkeeperPlayers]
+      .map(nameOf)
+      .filter(Boolean)
+      .join('\n');
+  }
+
+  async function copyQueueNames() {
+    const button = $('copyNamesBtn');
+    const result = $('copyNamesResult');
+    const textToCopy = buildQueueCopyText();
+    if (textToCopy === 'Nenhum nome na fila.') {
+      result.textContent = 'A fila está vazia.';
+      return;
+    }
+    button.disabled = true;
+    result.textContent = 'Copiando nomes...';
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(textToCopy);
+      } else {
+        const temporary = document.createElement('textarea');
+        temporary.value = textToCopy;
+        temporary.setAttribute('readonly', '');
+        temporary.style.position = 'fixed';
+        temporary.style.opacity = '0';
+        temporary.style.pointerEvents = 'none';
+        document.body.appendChild(temporary);
+        temporary.select();
+        const copied = document.execCommand('copy');
+        temporary.remove();
+        if (!copied) throw new Error('O navegador não permitiu copiar. Tente novamente.');
+      }
+      result.textContent = '✓ Nomes copiados: jogadores primeiro e goleiros por último.';
+      button.textContent = '✓ NOMES COPIADOS';
+      setTimeout(() => { button.textContent = 'COPIAR NOMES'; }, 2200);
+    } catch (error) {
+      result.textContent = error.message || 'Não foi possível copiar os nomes neste navegador.';
+    } finally {
+      button.disabled = false;
+    }
+  }
+  $('copyNamesBtn').addEventListener('click', copyQueueNames);
+
+  db.channel('pelada-live-queue')
+    .on('postgres_changes', {event:'*', schema:'public', table:'pelada_queue'}, loadQueue)
+    // O painel administrativo grava o nível em pelada_name_access; o trigger do banco
+    // publica um sinal em pelada_live_updates para atualizar a fila sem recarregar a página.
+    .on('postgres_changes', {event:'INSERT', schema:'public', table:'pelada_live_updates', filter:'server_id=eq.servidor-01'}, payload => {
+      if (payload.new?.source_table === 'pelada_name_access') loadQueue();
+    })
+    .subscribe();
+
+  await Promise.all([loadQueue(), loadStatus(), loadPlayerNameCatalog(), loadRemovalHistory()]);
+  // Atualiza o estado da abertura/fechamento a cada 5 segundos; o relógio e a contagem seguem a cada segundo.
+  setInterval(() => { if (!document.hidden) loadStatus(); }, 5000);
+  setInterval(() => { if (!document.hidden) loadRemovalHistory(); }, 30000);
+}).catch(async error => {
+  console.error('Inicialização principal indisponível; ativando modo de recuperação pública:', error);
+  const SUPABASE_URL = "https://hsrzvjwygzoleylunihi.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_04GxH8RQgOJXlrROGPugew_GrHcTMy8";
+  const $ = id => document.getElementById(id);
+  const headers = {'apikey':SUPABASE_KEY,'Authorization':'Bearer ' + SUPABASE_KEY,'Content-Type':'application/json'};
+  const requestJson = async (url, init = {}) => {
+    const response = await fetch(url, {...init, headers:{...headers,...(init.headers || {})}});
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(payload.message || payload.error || 'Falha ao consultar o banco.');
+    return payload;
+  };
+  let fallbackIsOpen = false;
+  function fallbackClock() {
+    const now = new Date();
+    $('weekday').textContent = new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Fortaleza',weekday:'long'}).format(now);
+    $('clock').textContent = new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Fortaleza',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(now);
+    const schedule = $('scheduleMessage');
+    if (schedule) schedule.textContent = 'CRONOGRAMA AUTOMÁTICO • ABERTURA: SEGUNDA-FEIRA ÀS 12:00 • FECHAMENTO: DOMINGO ÀS 09:00 • REINICIALIZAÇÃO: DOMINGO ÀS 09:00 (HORÁRIO DE NATAL/RN).';
+    const parts = new Intl.DateTimeFormat('en-US',{timeZone:'America/Fortaleza',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(now);
+    const val = type => Number(parts.find(p=>p.type===type)?.value || 0);
+    const localDate = new Date(Date.UTC(val('year'),val('month')-1,val('day')));
+    const weekday = localDate.getUTCDay();
+    const days = fallbackIsOpen ? (7-weekday)%7 : (8-weekday)%7;
+    const targetDate = new Date(localDate.getTime()+days*86400000);
+    const targetHour = fallbackIsOpen ? 9 : 12;
+    const target = Date.UTC(targetDate.getUTCFullYear(),targetDate.getUTCMonth(),targetDate.getUTCDate(),targetHour+3,0,0);
+    const seconds = Math.max(0,Math.floor((target-now.getTime())/1000));
+    const values = [Math.floor(seconds/86400),Math.floor(seconds%86400/3600),Math.floor(seconds%3600/60),seconds%60];
+    ['cdDays','cdHours','cdMinutes','cdSeconds'].forEach((id,i)=>{ if($(id)) $(id).textContent=String(values[i]).padStart(2,'0'); });
+    if($('countdownLabel')) $('countdownLabel').textContent = fallbackIsOpen ? 'PRAZO PARA ENTRAR NA LISTA — DOMINGO ÀS 09:00' : 'TEMPO ATÉ A REABERTURA — SEGUNDA-FEIRA ÀS 12:00';
+    if($('headlineStatus')) $('headlineStatus').textContent = fallbackIsOpen ? 'LISTA ABERTA PARA INSCRIÇÃO' : 'LISTA FECHADA PARA INSCRIÇÃO';
+    const sunday = new Date(localDate);
+    const untilSunday = weekday===0 ? 7 : 7-weekday;
+    sunday.setUTCDate(sunday.getUTCDate()+untilSunday);
+    if($('sundayDates')) $('sundayDates').textContent = 'PRÓXIMO DOMINGO: ' + new Intl.DateTimeFormat('pt-BR',{timeZone:'UTC',day:'2-digit',month:'2-digit',year:'numeric'}).format(sunday);
+  }
+  async function fallbackStatus() {
+    const status = await requestJson(SUPABASE_URL + '/rest/v1/rpc/pelada_queue_status', {
+      method:'POST',body:JSON.stringify({p_server_id:'servidor-01'})
+    });
+    const row = Array.isArray(status) ? status[0] : status;
+    if (!row) throw new Error('O servidor não retornou o estado da lista.');
+    fallbackIsOpen = row.is_open === true;
+    if($('count')) $('count').textContent = String(row.player_count ?? 0);
+    if($('keepers')) $('keepers').textContent = String(row.goalkeeper_count ?? 0);
+    if($('joinBtn')) $('joinBtn').disabled = !fallbackIsOpen;
+    if($('statusNotice')) {
+      $('statusNotice').className = 'notice status-banner ' + (fallbackIsOpen?'good':'closed');
+      $('statusNotice').textContent = fallbackIsOpen ? '🟢 LISTA ABERTA PARA INSCRIÇÃO.' : '🔒 LISTA FECHADA PARA INSCRIÇÃO.';
+    }
+    fallbackClock();
+  }
+  async function fallbackQueue() {
+    const queueUrl = new URL(SUPABASE_URL + '/rest/v1/pelada_queue');
+    queueUrl.searchParams.set('select','id,player_id,queue_order,is_goalkeeper,is_guest,arrived_at');
+    queueUrl.searchParams.set('server_id','eq.servidor-01');
+    queueUrl.searchParams.set('order','queue_order.asc,arrived_at.asc');
+    const rows = await requestJson(queueUrl.toString());
+    const ids = [...new Set((rows||[]).map(row=>row.player_id).filter(Boolean))];
+    let playerById = new Map();
+    if(ids.length) {
+      const playerUrl = new URL(SUPABASE_URL + '/rest/v1/pelada_players');
+      playerUrl.searchParams.set('select','id,name,entry_category,created_at');
+      playerUrl.searchParams.set('id','in.(' + ids.join(',') + ')');
+      playerUrl.searchParams.set('server_id','eq.servidor-01');
+      const people = await requestJson(playerUrl.toString());
+      playerById = new Map((people||[]).map(person=>[person.id,person]));
+    }
+    const enriched = (rows||[]).map(row=>({...row,player:playerById.get(row.player_id)||{name:'Participante'}}));
+    const line = enriched.filter(row=>!row.is_goalkeeper);
+    const keepers = enriched.filter(row=>row.is_goalkeeper);
+    const render = (row,index,isKeeper) => {
+      const person = document.createElement('div'); person.className='person';
+      const left = document.createElement('div'); left.className='left';
+      const number = document.createElement('div'); number.className='num'; number.textContent=String(index+1);
+      const details = document.createElement('div');
+      const name = document.createElement('span'); name.className='name'; name.textContent=row.player?.name||'Participante';
+      const category = 'Convidado';
+      const isAdmPlayer = category === 'ADM';
+      const tag = document.createElement('span'); tag.className='queue-category-tag group-tag'; tag.textContent='CONVIDADO';
+      // O modo alternativo fica isolado do escopo do cliente Supabase principal.
+      // Não consulta funções de nível definidas dentro do callback principal:
+      // isso evita ReferenceError e mantém a fila visível quando o SDK/CDN falha.
+      const stamp = document.createElement('div'); stamp.className='muted';
+      stamp.textContent=(row.arrived_at?new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Fortaleza',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(row.arrived_at)):'')+' • entrada na lista';
+      details.append(name,tag);
+      if(isKeeper){const glove=document.createElement('span');glove.className='tag';glove.textContent='🧤 GOLEIRO';details.append(glove);}
+      details.append(stamp); left.append(number,details); person.append(left); return person;
+    };
+    const playerList=$('queue'); const keeperList=$('goalkeeperQueue');
+    if(playerList){playerList.replaceChildren(); if(line.length) line.forEach((row,i)=>playerList.append(render(row,i,false))); else {const empty=document.createElement('div');empty.className='empty';empty.textContent='Nenhum jogador de linha na fila.';playerList.append(empty);}}
+    if(keeperList){keeperList.replaceChildren(); if(keepers.length) keepers.forEach((row,i)=>keeperList.append(render(row,i,true))); else {const empty=document.createElement('div');empty.className='empty';empty.textContent='Nenhum goleiro na fila.';keeperList.append(empty);}}
+    if($('count')) $('count').textContent=String(enriched.length);
+    if($('keepers')) $('keepers').textContent=String(keepers.length);
+    if($('statusNotice')) $('statusNotice').textContent='🟢 Fila carregada diretamente do banco de dados.';
+    window.__PELADA_FALLBACK_QUEUE = enriched;
+    window.PELADA_TEAM_QUEUE = enriched;
+    if($('removeQueueSelect')) {
+      $('removeQueueSelect').innerHTML='<option value="">Lista carregada — gestão indisponível neste modo</option>';
+    }
+  }
+  async function fallbackJoin(event) {
+    event.preventDefault();
+    const name=String($('playerName')?.value||'').trim().replace(/\s+/g,' ');
+    const parts=name.split(/\s+/).filter(Boolean);
+    if(name.length<2||name.length>60||parts.length<2||!/[A-Za-zÀ-ÖØ-öø-ÿ]/.test(parts[0])||!/[A-Za-zÀ-ÖØ-öø-ÿ]/.test(parts[parts.length-1])){if($('entryResult')) $('entryResult').textContent='Digite seu nome e sobrenome completos, usando letras.';return;}
+    if(!fallbackIsOpen){if($('entryResult')) $('entryResult').textContent='A lista está fechada no momento.';return;}
+    const button=$('joinBtn'); if(button) button.disabled=true;
+    try {
+      const typedAdm = false;
+      if (typedAdm) {
+        const token = window.PELADA_OWNER_TOKEN || '';
+        if (!/^[a-f0-9-]{32,64}$/i.test(token)) throw new Error('ADM identificado. Registre e aprove sua identidade ADM neste aparelho.');
+        await requestJson(SUPABASE_URL + '/functions/v1/pelada-adm-entry',{
+          method:'POST',body:JSON.stringify({action:'adm-entry-by-name',server_id:'servidor-01',name,is_goalkeeper:$('role')?.value==='true',owner_token:token})
+        });
+      } else {
+        await requestJson(SUPABASE_URL + '/functions/v1/pelada-adm-entry',{
+          method:'POST',body:JSON.stringify({action:'public-entry',server_id:'servidor-01',name,is_goalkeeper:$('role')?.value==='true',entry_category:'ZAP'})
+        });
+      }
+      if($('entryResult')) $('entryResult').textContent='✓ ' + name + (typedAdm ? ' identificado como ADM e adicionado à fila.' : ' entrou na fila.');
+      if (!typedAdm) { try { localStorage.setItem('pelada_zap_device_name_v1', name); } catch (storageError) { console.warn('Não foi possível salvar o nome neste aparelho:', storageError); } }
+      if($('playerName')) $('playerName').value=typedAdm ? '' : name;
+      await fallbackQueue(); await fallbackStatus();
+    } catch(joinError) {
+      if($('entryResult')) $('entryResult').textContent=joinError.message||'Não foi possível entrar na fila.';
+    } finally { if(button) button.disabled=!fallbackIsOpen; }
+  }
+  if($('joinForm') && !$('joinForm').dataset.mainHandlerBound && !$('joinForm').dataset.fallbackHandlerBound) {
+    $('joinForm').dataset.fallbackHandlerBound='true';
+    $('joinForm').addEventListener('submit',fallbackJoin);
+  }
+  if($('refreshBtn') && !$('refreshBtn').dataset.fallbackHandlerBound) {
+    $('refreshBtn').dataset.fallbackHandlerBound='true';
+    $('refreshBtn').addEventListener('click',()=>fallbackQueue().catch(e=>console.warn('Atualização da fila:',e)));
+  }
+  fallbackClock();
+  setInterval(fallbackClock,1000);
+  try {
+    await Promise.all([fallbackStatus(),fallbackQueue()]);
+    if($('statusNotice')) $('statusNotice').textContent='✓ Conexão alternativa ativa: relógio, cronograma e fila sincronizados.';
+  } catch(recoveryError) {
+    if($('statusNotice')) $('statusNotice').textContent='Relógio e cronograma visíveis; a conexão da fila está indisponível: ' + (recoveryError.message||'erro desconhecido');
+    if($('queue')) $('queue').innerHTML='<div class="empty">Não foi possível consultar a fila agora. Seus nomes permanecem preservados no banco.</div>';
+    console.error('Falha no modo de recuperação:',recoveryError);
+  }
+  setInterval(()=>{fallbackStatus().catch(e=>console.warn('Status alternativo:',e));fallbackQueue().catch(e=>console.warn('Fila alternativa:',e));},15000);
+});
+
+</script>
+
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  let currentTeams = [];
+  let currentGoalkeepers = [];
+  const getCurrentQueue = () => {
+    const source = Array.isArray(window.PELADA_TEAM_QUEUE) ? window.PELADA_TEAM_QUEUE :
+      (Array.isArray(window.__PELADA_FALLBACK_QUEUE) ? window.__PELADA_FALLBACK_QUEUE : []);
+    const seen = new Set();
+    return source.map(item => ({
+      id: item.player_id || item.id || item.player?.id || item.name,
+      name: String(item.player?.name || item.name || '').trim(),
+      goalkeeper: item.is_goalkeeper === true
+    })).filter(item => {
+      if (!item.name) return false;
+      const key = String(item.id || item.name.toLocaleLowerCase('pt-BR'));
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  };
+  function shuffle(list) {
+    const result = list.slice();
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
+  function drawTeams() {
+    const queue = getCurrentQueue();
+    const result = byId('teamsResult');
+    const status = byId('teamsStatus');
+    const copy = byId('copyTeamsBtn');
+    result.replaceChildren();
+    currentTeams = [];
+    currentGoalkeepers = queue.filter(player => player.goalkeeper);
+    const fieldPlayers = queue.filter(player => !player.goalkeeper);
+    if (!fieldPlayers.length && !currentGoalkeepers.length) {
+      status.textContent = 'A fila está vazia ou ainda está carregando. Atualize a lista e tente novamente.';
+      copy.disabled = true;
+      return;
+    }
+    const shuffled = shuffle(fieldPlayers);
+    for (let i = 0; i < shuffled.length; i += 4) currentTeams.push(shuffled.slice(i, i + 4));
+    currentTeams.forEach((team, index) => {
+      const card = document.createElement('article');
+      card.className = 'team-card';
+      const heading = document.createElement('h3');
+      heading.textContent = '⚽ TIME ' + (index + 1);
+      const list = document.createElement('ol');
+      team.forEach(player => {
+        const li = document.createElement('li');
+        li.textContent = player.name;
+        list.append(li);
+      });
+      const count = document.createElement('div');
+      count.className = 'team-count';
+      count.textContent = team.length + (team.length === 1 ? ' jogador de linha' : ' jogadores de linha');
+      card.append(heading, list, count);
+      result.append(card);
+    });
+    if (currentGoalkeepers.length) {
+      const card = document.createElement('article');
+      card.className = 'team-card';
+      const heading = document.createElement('h3');
+      heading.textContent = '🧤 GOLEIROS';
+      const list = document.createElement('ol');
+      currentGoalkeepers.forEach(player => {
+        const li = document.createElement('li');
+        li.textContent = player.name;
+        list.append(li);
+      });
+      const count = document.createElement('div');
+      count.className = 'team-count';
+      count.textContent = currentGoalkeepers.length + (currentGoalkeepers.length === 1 ? ' goleiro (fora da contagem dos times)' : ' goleiros (fora da contagem dos times)');
+      card.append(heading, list, count);
+      result.append(card);
+    }
+    const remainder = fieldPlayers.length % 4;
+    status.textContent = fieldPlayers.length + ' jogadores de linha distribuídos em ' + currentTeams.length +
+      (currentTeams.length === 1 ? ' time.' : ' times.') +
+      (remainder ? ' O último time ficou com ' + remainder + ' jogador(es).' : (fieldPlayers.length ? ' Todos os times têm 4 jogadores.' : '')) +
+      (currentGoalkeepers.length ? ' ' + currentGoalkeepers.length + (currentGoalkeepers.length === 1 ? ' goleiro exibido separadamente.' : ' goleiros exibidos separadamente.') : ' Nenhum goleiro na fila.');
+    copy.disabled = false;
+  }
+  async function copyTeams() {
+    if (!currentTeams.length && !currentGoalkeepers.length) return;
+    const sections = currentTeams.map((team, index) =>
+      'TIME ' + (index + 1) + '\n' + team.map((player, i) =>
+        (i + 1) + '. ' + player.name
+      ).join('\n')
+    );
+    if (currentGoalkeepers.length) sections.push('GOLEIROS (NÃO CONTAM NAS EQUIPES)\n' + currentGoalkeepers.map((player, i) => (i + 1) + '. ' + player.name).join('\n'));
+    const text = sections.join('\n\n');
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const field = document.createElement('textarea');
+        field.value = text;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.append(field);
+        field.select();
+        const ok = document.execCommand('copy');
+        field.remove();
+        if (!ok) throw new Error('Cópia não permitida pelo navegador.');
+      }
+      byId('teamsStatus').textContent = '✓ Times copiados!';
+    } catch (error) {
+      byId('teamsStatus').textContent = error.message || 'Não foi possível copiar os times.';
+    }
+  }
+  byId('drawTeamsBtn')?.addEventListener('click', drawTeams);
+  byId('copyTeamsBtn')?.addEventListener('click', copyTeams);
+})();
+</script>
+</body></html>
+<style>
+/* Texto da opção ADM em preto, mantendo o efeito dourado do painel. */
+#entryCategory.category-adm{color:#000!important;text-shadow:none!important}
+#entryCategory option[value="ADM"]{color:#000;background:#fff}
+</style>
+
+
+<style>
+/* Nível mensal dos participantes, exibido ao lado do nome na fila. */
+.queue-level-badge{display:inline-block;margin-left:7px;padding:3px 8px;border-radius:7px;background:var(--level-bg);border:1px solid var(--level-border);color:#fff;font-size:10px;font-weight:1000;letter-spacing:.25px;line-height:1.35;vertical-align:middle;box-shadow:0 0 9px color-mix(in srgb,var(--level-border) 35%,transparent);text-shadow:0 1px 2px rgba(0,0,0,.7);white-space:nowrap}
+@media(max-width:420px){.queue-level-badge{font-size:9px;padding:2px 6px;margin-left:5px}}
+</style>
+
+<style>
+/* Posição dos ADMs: número com brilho de diamante permanente, em qualquer lugar da fila. */
+.num.adm-position-num{
+  color:#f4fdff;
+  background:linear-gradient(145deg,#dffcff 0%,#68d9f5 22%,#ffffff 42%,#42a9dc 62%,#e8ffff 82%,#58c7ee 100%);
+  background-size:220% 220%;
+  border:1px solid #baf5ff;
+  box-shadow:0 0 5px #fff,0 0 12px rgba(88,220,255,.95),0 0 22px rgba(42,169,220,.75),inset 0 0 7px rgba(255,255,255,.95);
+  text-shadow:0 0 5px #fff,0 0 9px #5de5ff;
+  animation:admPositionDiamond 2.1s linear infinite,admPositionPulse 1.25s ease-in-out infinite alternate;
+}
+@keyframes admPositionDiamond{
+  0%{background-position:0% 50%;filter:brightness(.95)}
+  50%{background-position:100% 50%;filter:brightness(1.45)}
+  100%{background-position:0% 50%;filter:brightness(1)}
+}
+@keyframes admPositionPulse{
+  from{box-shadow:0 0 5px #fff,0 0 10px rgba(88,220,255,.75),0 0 17px rgba(42,169,220,.55),inset 0 0 5px rgba(255,255,255,.8)}
+  to{box-shadow:0 0 8px #fff,0 0 16px rgba(88,220,255,1),0 0 27px rgba(42,169,220,.9),inset 0 0 9px #fff}
+}
+</style>
+
+<style>
+/* Siglas de categoria alinhadas ao lado direito do nome na fila. */
+.queue-category-tag{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:1000;letter-spacing:1px;line-height:1.4;vertical-align:middle;text-shadow:0 0 7px currentColor}
+.queue-category-tag.group-tag{color:#39e879;background:rgba(28,190,91,.13);border:1px solid rgba(57,232,121,.65);box-shadow:0 0 10px rgba(57,232,121,.25)}
+.queue-category-tag.guest-tag{color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.55);box-shadow:0 0 8px rgba(255,255,255,.18)}
+</style>
+
+<style>
+.brand-emblem-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;flex:0 0 auto}
+.welcome-message{width:max-content;max-width:240px;padding:7px 12px;text-align:center;color:#ffe08a;font-size:18px;font-weight:1000;line-height:1.25;letter-spacing:.25px;text-shadow:0 0 8px rgba(255,199,45,.75),0 0 16px rgba(255,199,45,.35);overflow-wrap:anywhere;background:linear-gradient(135deg,rgba(255,204,70,.14),rgba(255,255,255,.05));border:1px solid rgba(255,210,95,.45);border-radius:12px;box-shadow:0 0 14px rgba(255,190,45,.2)}
+.welcome-name.welcome-zap{color:#39e879;text-shadow:0 0 8px rgba(57,232,121,.55)}.welcome-name.welcome-guest{color:#fff;text-shadow:0 0 8px rgba(255,255,255,.45)}
+.welcome-message.adm-welcome{color:#ffd700;text-shadow:0 0 4px #fff2a8,0 0 10px #ffc400,0 0 18px rgba(255,184,0,.95);}
+
+.welcome-message[hidden]{display:none}
+.personal-name-panel{display:none!important}
+.personal-name-panel>label{font-size:12px;font-weight:1000;letter-spacing:1.4px;color:#ffd15b}
+.personal-name-form{display:flex;gap:9px;align-items:stretch}
+.personal-name-form input{flex:1;min-width:0}.personal-name-form input[readonly]{border-color:rgba(255,207,50,.55);opacity:.9}.personal-name-form button:disabled{opacity:.8;background:#263a50;color:#ffe08a;border-color:#52677f}
+.personal-name-form button{white-space:nowrap}
+.personal-name-panel .welcome-message{display:block;width:100%;max-width:none;padding:14px 12px;font-size:22px;line-height:1.3;border-radius:14px}.personal-name-panel .welcome-message[hidden]{display:none}@media(max-width:520px){.personal-name-form{flex-direction:column}.personal-name-form button{width:100%}.welcome-message{font-size:15px;max-width:180px;padding:6px 10px}.personal-name-panel .welcome-message{max-width:none;font-size:19px;padding:12px 9px}}
+</style>
+
+
+<style>
+/* Faixas oficiais de cores dos níveis do Site Pelada. */
+.queue-level-badge.level-tier-white{color:#17202b;text-shadow:none;border-color:#fff}
+.queue-level-badge.level-tier-gray{color:#fff}
+.queue-level-badge.level-tier-bronze,
+.queue-level-badge.level-tier-silver,
+.queue-level-badge.level-tier-gold{
+  animation:levelTierBorderBlink 1.15s ease-in-out infinite;
+  box-shadow:0 0 5px var(--level-border),0 0 12px var(--level-glow),inset 0 0 5px rgba(255,255,255,.22);
+}
+.queue-level-badge.level-tier-bronze{color:#fff4e8;text-shadow:0 1px 3px #211207}
+.queue-level-badge.level-tier-silver{color:#fff;text-shadow:0 1px 3px #000}
+.queue-level-badge.level-tier-gold{color:#fff;text-shadow:0 1px 3px #58000a}
+@keyframes levelTierBorderBlink{
+  0%,100%{border-color:var(--level-border);box-shadow:0 0 4px var(--level-border),0 0 9px var(--level-glow),inset 0 0 4px rgba(255,255,255,.18);filter:brightness(1)}
+  50%{border-color:#fff;box-shadow:0 0 8px #fff,0 0 17px var(--level-glow),0 0 25px var(--level-border),inset 0 0 8px rgba(255,255,255,.5);filter:brightness(1.35)}
+}
+@media(prefers-reduced-motion:reduce){.queue-level-badge.level-tier-bronze,.queue-level-badge.level-tier-silver,.queue-level-badge.level-tier-gold{animation:none}}
+</style>
+
+
+<style>
+.queue-promotion-reduction{display:inline-block;margin-left:5px;padding:2px 6px;border-radius:6px;border:1px solid rgba(57,232,121,.65);background:rgba(28,190,91,.14);color:#39e879;font-size:10px;font-weight:900;vertical-align:middle;white-space:nowrap}
+</style>
+
+
+
+
+
+
